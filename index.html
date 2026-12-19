@@ -464,9 +464,24 @@
   @media (max-width: 640px) { :root { --pad: 16px; }
     .brand .wordmark, .brand .rule { display: none; } .facts, .doc-head dl { grid-template-columns: 1fr 1fr; } .doc-text { padding: 4px 18px 24px; } }
 
-  .pub-banner { margin: 14px 0 4px; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
-    background: #fff4d6; color: #5a4300; border: 1px solid #e8c66a; }
-  html:not(.lt) .pub-banner { background: #3a2f10; color: #f3dc9a; border-color: #6b5520; }
+  .disc-back { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(20, 16, 10, .55); backdrop-filter: blur(3px); animation: disc-in .2s ease-out; }
+  .disc-back.out { opacity: 0; transition: opacity .2s ease-in; }
+  .disc-card { max-width: 440px; width: 100%; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    border-top: 4px solid var(--gold); border-radius: 12px; padding: 26px 28px 24px; box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    text-align: center; animation: disc-pop .22s ease-out; }
+  .disc-k { font-size: 11.5px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); }
+  .disc-card h2 { font: 600 24px/1.2 Georgia, "Times New Roman", serif; margin: 6px 0 10px; }
+  .disc-card p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  #disc-ok { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 26px;
+    background: var(--head); color: #fff; }
+  :root[data-theme="dark"] #disc-ok { background: var(--gold); color: #1d1b17; }
+  #disc-ok:hover { filter: brightness(1.15); }
+  #disc-ok:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  html.disc-open { overflow: hidden; }
+  @keyframes disc-in { from { opacity: 0; } }
+  @keyframes disc-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+  @media (prefers-reduced-motion: reduce) { .disc-back, .disc-card { animation: none; } .disc-back.out { transition: none; } }
   #pf-refresh, #run-panel { display: none !important; }
 </style>
 </head>
@@ -502,7 +517,6 @@
 </nav>
 
 <main class="wrap">
-  <div class="pub-banner" role="note"><strong>Public demo.</strong> Every number on this page is made up: the agents ran on a simulated data feed and the holdings are a sample portfolio. Snapshot of Dec 16, 2026; nothing here updates or runs.</div>
   <div class="err" id="err"></div>
 
   <div id="view-portfolio" hidden>
@@ -1942,6 +1956,27 @@ setInterval(() => {
   if (!document.getElementById("view-reports").hidden) loadReports();
   if (!document.getElementById("view-portfolio").hidden) loadPortfolio();
 }, 60000);
+</script>
+<div class="disc-back" id="disc" role="dialog" aria-modal="true" aria-labelledby="disc-h" aria-describedby="disc-t">
+  <div class="disc-card">
+    <div class="disc-k">Disclaimer</div>
+    <h2 id="disc-h">Public demo</h2>
+    <p id="disc-t">Every number on this page is made up: the agents ran on a simulated data feed and the holdings are a
+    sample portfolio. Snapshot of Dec 16, 2026; nothing here updates or runs.</p>
+    <button type="button" id="disc-ok">OK, got it</button>
+  </div>
+</div>
+<script>
+(function () {   // shown on every load; OK, Escape or a click outside the card closes it
+  var d = document.getElementById("disc"), ok = document.getElementById("disc-ok");
+  function close() { d.classList.add("out"); document.documentElement.classList.remove("disc-open");
+    setTimeout(function () { d.remove(); }, 200); }
+  document.documentElement.classList.add("disc-open");
+  ok.addEventListener("click", close);
+  d.addEventListener("click", function (e) { if (e.target === d) close(); });
+  document.addEventListener("keydown", function k(e) { if (e.key === "Escape" && document.body.contains(d)) { close(); document.removeEventListener("keydown", k); } });
+  ok.focus();
+})();
 </script>
 </body>
 </html>
