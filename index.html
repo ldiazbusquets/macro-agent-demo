@@ -679,7 +679,7 @@ function setTitle() {
 // hides it for this visit only: opening, reloading or coming back to the page shows it again until it is fixed.
 const notes = {};
 let hushed = [];   // kept in memory on purpose
-try { localStorage.removeItem("archway-dismissed"); } catch (e) {}   // left by an earlier version
+try { localStorage.removeItem("demo-dismissed"); } catch (e) {}   // left by an earlier version
 function dropNote(id) {
   const n = notes[id]; if (!n) return;
   delete notes[id]; n.classList.add("out"); setTimeout(() => n.remove(), 160);
