@@ -8,7 +8,7 @@
    "category": "start",
    "kind": "Handoff Guide",
    "title": "Onboarding and Handoff Guide",
-   "summary": "What the Macro Agent Program is, what runs on its own, what a student does each week, how to set it up on a new computer, and the handoff checklist.",
+   "summary": "What the Archway Program is, what runs on its own, what a student does each week, how to set it up on a new computer, and the handoff checklist.",
    "facts": [
     [
      "For",
@@ -28,14 +28,51 @@
     ]
    ],
    "open": [
-    "Who keeps access to the private GitHub repositories after the authors leave? (the faculty advisor to confirm with the fund.)",
+    "Who keeps access to the private GitHub repositories after the authors leave? (Prof. Kuang to confirm with Archway.)",
     "Should the program move to a shared lab computer so it does not depend on one student being logged on?"
    ],
    "html": "onboarding.html",
-   "pdf": "Demo_Onboarding_and_Handoff_Guide.pdf",
+   "pdf": "Archway_Onboarding_and_Handoff_Guide.pdf",
    "built_here": true,
    "pages": 3,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
+  },
+  {
+   "key": "handoff",
+   "name": "Handoff Plan",
+   "category": "start",
+   "kind": "Handoff Plan",
+   "title": "Handoff Plan and Master Workbook Link",
+   "summary": "How the Archway Program passes to the next students, which accounts the university must replace, and how it will read Archway's Equity and Fixed Income master workbooks from their Google Drive folder without a Bloomberg API.",
+   "facts": [
+    [
+     "Authors",
+     "Luis Diaz Busquets, Christopher DeVito"
+    ],
+    [
+     "Faculty advisor and Archway contact",
+     "Prof. Huan Kuang"
+    ],
+    [
+     "Data link",
+     "Archway's Google Drive folder, synced read-only with Google Drive for desktop"
+    ],
+    [
+     "Cost",
+     "None: no Bloomberg API"
+    ]
+   ],
+   "open": [
+    "Who are the next owner(s)?",
+    "How often does Archway upload each master to Google Drive?",
+    "Does Bryant's Bloomberg subscription allow using the uploaded values on this page?",
+    "Which Google account owns the sync: a student's or a shared fund account?"
+   ],
+   "html": "handoff.html",
+   "pdf": "Archway_Handoff_Plan.pdf",
+   "built_here": true,
+   "pages": 5,
+   "exported": "2026-12-15"
   },
   {
    "key": "runbook",
@@ -64,10 +101,10 @@
    ],
    "open": [],
    "html": "runbook.html",
-   "pdf": "Demo_Operations_Runbook.pdf",
+   "pdf": "Archway_Operations_Runbook.pdf",
    "built_here": true,
    "pages": 3,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "statuspage",
@@ -96,10 +133,10 @@
    ],
    "open": [],
    "html": "statuspage.html",
-   "pdf": "Demo_Status_Page_Design.pdf",
+   "pdf": "Archway_Status_Page_Design.pdf",
    "built_here": true,
    "pages": 3,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "treasury",
@@ -116,12 +153,12 @@
     ],
     [
      "Built from",
-     "the fund's own starter files: Treasury_Yield_Demo_Steps.docx and Demo_Treasury_Yields_Demo.xlsx"
+     "Archway's own starter files: Treasury_Yield_Demo_Steps.docx and Archway_Treasury_Yields_Demo.xlsx"
     ]
    ],
    "open": [],
-   "pdf": "Demo_Treasury_Yield_Agent_Design.pdf",
-   "pages": 9,
+   "pdf": "Archway_Treasury_Yield_Agent_Design.pdf",
+   "pages": 14,
    "title": "Treasury Yield Agent",
    "html": "treasury.html",
    "diagram": {
@@ -138,8 +175,7 @@
     ]
    },
    "category": "agents",
-   "kind": "Agent Design Document",
-   "exported": "2026-12-18"
+   "kind": "Agent Design Document"
   },
   {
    "key": "fed",
@@ -166,10 +202,10 @@
     "Should the weekly commentary lead with PCE or CPI?"
    ],
    "html": "fed.html",
-   "pdf": "Demo_Fed_Policy_Agent_Design.pdf",
+   "pdf": "Archway_Fed_Policy_Agent_Design.pdf",
    "built_here": true,
    "pages": 2,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "credit",
@@ -196,10 +232,10 @@
     "Does the fixed income team want other ratings, such as AAA or CCC?"
    ],
    "html": "credit.html",
-   "pdf": "Demo_Credit_Spreads_Agent_Design.pdf",
+   "pdf": "Archway_Credit_Spreads_Agent_Design.pdf",
    "built_here": true,
    "pages": 2,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "inflation",
@@ -222,8 +258,8 @@
    "open": [
     "CPI or PCE for the inflation agent?"
    ],
-   "pdf": "Demo_Inflation_CPI_Agent_Design.pdf",
-   "pages": 9,
+   "pdf": "Archway_Inflation_CPI_Agent_Design.pdf",
+   "pages": 13,
    "title": "Inflation (CPI) Agent",
    "html": "inflation.html",
    "diagram": {
@@ -240,8 +276,7 @@
     ]
    },
    "category": "agents",
-   "kind": "Agent Design Document",
-   "exported": "2026-12-18"
+   "kind": "Agent Design Document"
   },
   {
    "key": "gdp",
@@ -265,8 +300,8 @@
     "Which GDP number does the committee quote?",
     "Report every BEA estimate of a quarter, or only the first?"
    ],
-   "pdf": "Demo_Real_GDP_Agent_Design.pdf",
-   "pages": 9,
+   "pdf": "Archway_Real_GDP_Agent_Design.pdf",
+   "pages": 14,
    "title": "Real GDP Agent",
    "html": "gdp.html",
    "diagram": {
@@ -283,8 +318,7 @@
     ]
    },
    "category": "agents",
-   "kind": "Agent Design Document",
-   "exported": "2026-12-18"
+   "kind": "Agent Design Document"
   },
   {
    "key": "jobs",
@@ -311,10 +345,10 @@
     "Does the fund want other job measures, such as job openings or weekly jobless claims?"
    ],
    "html": "jobs.html",
-   "pdf": "Demo_Jobs_Agent_Design.pdf",
+   "pdf": "Archway_Jobs_Agent_Design.pdf",
    "built_here": true,
    "pages": 2,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "sentiment",
@@ -337,8 +371,8 @@
    "open": [
     "Is FRED's one-month delay acceptable?"
    ],
-   "pdf": "Demo_Consumer_Sentiment_Agent_Design.pdf",
-   "pages": 8,
+   "pdf": "Archway_Consumer_Sentiment_Agent_Design.pdf",
+   "pages": 12,
    "title": "Consumer Sentiment Agent",
    "html": "sentiment.html",
    "diagram": {
@@ -355,8 +389,7 @@
     ]
    },
    "category": "agents",
-   "kind": "Agent Design Document",
-   "exported": "2026-12-18"
+   "kind": "Agent Design Document"
   },
   {
    "key": "earnings",
@@ -368,7 +401,7 @@
    "facts": [
     [
      "Data",
-     "Nasdaq's public earnings calendar; holdings from the fund's equity workbook"
+     "Nasdaq's public earnings calendar; holdings from Archway's equity workbook"
     ],
     [
      "Runs",
@@ -383,22 +416,22 @@
     "Is the fund comfortable with Nasdaq's public calendar, or should dates come from Bloomberg?"
    ],
    "html": "earnings.html",
-   "pdf": "Demo_Earnings_Calendar_Agent_Design.pdf",
+   "pdf": "Archway_Earnings_Calendar_Agent_Design.pdf",
    "built_here": true,
    "pages": 2,
    "exported": "2026-12-18"
   },
   {
    "key": "summary",
-   "name": "Demo Summary",
+   "name": "Archway Summary",
    "category": "reports",
    "kind": "Report Design Document",
-   "title": "Demo Summary Deck",
+   "title": "Archway Summary Deck",
    "summary": "One deck covering the data agents, built from their stored data with charts and heat maps for quick reading.",
    "facts": [
     [
      "Command",
-     "python run_summary.py (fund-macro-agents)"
+     "python run_summary.py (archway-macro-agents)"
     ],
     [
      "Data",
@@ -417,10 +450,10 @@
     "Is Wednesday evening the right time for the summary, or does the committee need it earlier?"
    ],
    "html": "summary.html",
-   "pdf": "Demo_Summary_Deck_Design.pdf",
+   "pdf": "Archway_Summary_Deck_Design.pdf",
    "built_here": true,
    "pages": 2,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   },
   {
    "key": "portfolio",
@@ -432,7 +465,7 @@
    "facts": [
     [
      "Input",
-     "Demo equity workbook workbook (data/portfolio/)"
+     "Archway Equity Live Pricing and Attribution workbook (data/portfolio/)"
     ],
     [
      "Prices",
@@ -444,18 +477,18 @@
     ],
     [
      "Fixed income",
-     "DEMO until Demo shares holdings"
+     "DEMO until Archway shares holdings"
     ]
    ],
    "open": [
-    "Can Demo export the fixed income holdings (ticker, shares) and monthly market values?",
+    "Can Archway export the fixed income holdings (ticker, shares) and monthly market values?",
     "How often will a new equity workbook be provided after trades?"
    ],
    "html": "portfolio.html",
-   "pdf": "Demo_Portfolio_Design.pdf",
+   "pdf": "Archway_Portfolio_Design.pdf",
    "built_here": true,
    "pages": 2,
-   "exported": "2026-12-18"
+   "exported": "2026-12-15"
   }
  ],
  "categories": [

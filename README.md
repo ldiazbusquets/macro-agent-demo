@@ -1,18 +1,18 @@
-# Macro Agent Program: public demo
+# Archway Program: public demo
 
-A static demo of an AI-agent program built as a university finance capstone (Fall 2026). The real program
-runs nightly on one Windows PC for a student-managed investment fund: nine agents pull macro data from the
+A static demo of the Archway Program, an AI-agent program built for the Archway Investment Fund at Bryant
+University as a FIN 414 capstone (Fall 2026). The real program runs nightly on one Windows PC: nine agents pull macro data from the
 FRED API, check it, build PowerPoint reports, and publish a status page.
 
 **Every number on this site is invented.** To publish it without exposing the fund's data, the real agent code
-was run against a simulated data feed (seeded random walks shaped like each series), and the client's name,
-people, holdings, and logos were replaced. Nothing on the page updates or runs.
+was run against a simulated data feed (seeded random walks shaped like each series), and the portfolio is a
+sample one with invented holdings and weights. Nothing on the page updates or runs.
 
 ## What's on the page
 
 | Tab | What it shows |
 | --- | --- |
-| Portfolio | Equity holdings re-priced at "live" prices, sector weights vs. the S&P 500, policy-limit checks, and a fixed income demo |
+| Portfolio | Equity holdings re-priced at "live" prices, sector weights vs. the S&P 500, policy-limit checks, and fixed income |
 | Agent Status | One card per agent: last run, health (healthy / review / failed / overdue), headline values, 14-run history |
 | Reports | Two-plus weeks of weekly and new-release decks, as PDF and PowerPoint |
 | Design Documents | The design document behind each agent: data source and series IDs, schedule, calculations, failure handling, tests |
@@ -34,4 +34,4 @@ status server, and plain HTML/JS. Built with Claude Code.
 
 ## Authors
 
-Luis Diaz Busquets and Christopher DeVito.
+Luis Diaz Busquets and Christopher DeVito. Faculty advisor: Prof. Huan Kuang.

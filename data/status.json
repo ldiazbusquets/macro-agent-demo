@@ -1,5 +1,5 @@
 {
- "title": "Macro Agent Program: Agent Status",
+ "title": "Archway Program: Agent Status",
  "checked": "2026-12-17T02:10:00Z",
  "agents": [
   {
@@ -16,7 +16,7 @@
      "time": "2026-12-02 18:00:00",
      "status": "OK",
      "latest": "2026-12-01",
-     "message": "Treasury yields updated | latest 2026-12-01 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.32% | weekly report: DIF_Treasury_Weekly_Update_2026-12-02.pptx"
+     "message": "Treasury yields updated | latest 2026-12-01 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.32% | weekly report: AIF_Treasury_Weekly_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:00:00",
@@ -46,7 +46,7 @@
      "time": "2026-12-09 18:00:00",
      "status": "OK",
      "latest": "2026-12-08",
-     "message": "Treasury yields updated | latest 2026-12-08 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36% | weekly report: DIF_Treasury_Weekly_Update_2026-12-09.pptx"
+     "message": "Treasury yields updated | latest 2026-12-08 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36% | weekly report: AIF_Treasury_Weekly_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:00:00",
@@ -76,17 +76,17 @@
      "time": "2026-12-16 18:00:00",
      "status": "OK",
      "latest": "2026-12-15",
-     "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: DIF_Treasury_Weekly_Update_2026-12-16.pptx"
+     "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: AIF_Treasury_Weekly_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Treasury Yields",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:00:00Z",
    "status": "OK",
-   "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: DIF_Treasury_Weekly_Update_2026-12-16.pptx",
+   "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: AIF_Treasury_Weekly_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -113,7 +113,7 @@
    ],
    "release_received": null,
    "next_release": "next business day",
-   "last_report": "DIF_Treasury_Weekly_Update_2026-12-16.pptx",
+   "last_report": "AIF_Treasury_Weekly_Update_2026-12-16.pptx",
    "age_hours": 3.1666666666666665,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -132,7 +132,7 @@
      "time": "2026-12-02 18:02:17",
      "status": "OK",
      "latest": "2026-10-01",
-     "message": "Fed Policy and PCE data updated | latest October 2026 | +1 periods, 0 revised | Fed target range since Nov 19, 2026 3.25% to 3.50%; PCE inflation, y/y % 2.9% | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-02.pptx"
+     "message": "Fed Policy and PCE data updated | latest October 2026 | +1 periods, 0 revised | Fed target range since Nov 19, 2026 3.25% to 3.50%; PCE inflation, y/y % 2.9% | weekly report (no new release): AIF_Fed_Policy_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:02:17",
@@ -162,7 +162,7 @@
      "time": "2026-12-09 18:02:17",
      "status": "NO NEW DATA",
      "latest": "2026-10-01",
-     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-09.pptx"
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Fed_Policy_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:02:17",
@@ -192,17 +192,17 @@
      "time": "2026-12-16 18:02:17",
      "status": "NO NEW DATA",
      "latest": "2026-10-01",
-     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-16.pptx"
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Fed_Policy_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Fed Policy and PCE",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:02:17Z",
    "status": "NO NEW DATA",
-   "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-16.pptx",
+   "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Fed_Policy_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -241,7 +241,7 @@
    ],
    "release_received": null,
    "next_release": "2026-12-28",
-   "last_report": "DIF_Fed_Policy_Update_2026-12-16.pptx",
+   "last_report": "AIF_Fed_Policy_Update_2026-12-16.pptx",
    "age_hours": 3.1286111111111112,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -260,7 +260,7 @@
      "time": "2026-12-02 18:04:34",
      "status": "OK",
      "latest": "2026-12-01",
-     "message": "Credit Spreads data updated | latest Dec 1, 2026 | +1 periods, 0 revised | Investment grade 0.77%; Investment grade, change vs year ago +4 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-02.pptx"
+     "message": "Credit Spreads data updated | latest Dec 1, 2026 | +1 periods, 0 revised | Investment grade 0.77%; Investment grade, change vs year ago +4 bp | weekly report: AIF_Credit_Spreads_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:04:34",
@@ -290,7 +290,7 @@
      "time": "2026-12-09 18:04:34",
      "status": "OK",
      "latest": "2026-12-08",
-     "message": "Credit Spreads data updated | latest Dec 8, 2026 | +1 periods, 0 revised | Investment grade 0.82%; Investment grade, change vs year ago +4 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-09.pptx"
+     "message": "Credit Spreads data updated | latest Dec 8, 2026 | +1 periods, 0 revised | Investment grade 0.82%; Investment grade, change vs year ago +4 bp | weekly report: AIF_Credit_Spreads_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:04:34",
@@ -320,17 +320,17 @@
      "time": "2026-12-16 18:04:34",
      "status": "OK",
      "latest": "2026-12-15",
-     "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-16.pptx"
+     "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: AIF_Credit_Spreads_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Credit Spreads",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:04:34Z",
    "status": "OK",
-   "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-16.pptx",
+   "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: AIF_Credit_Spreads_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -365,7 +365,7 @@
    ],
    "release_received": null,
    "next_release": "next business day",
-   "last_report": "DIF_Credit_Spreads_Update_2026-12-16.pptx",
+   "last_report": "AIF_Credit_Spreads_Update_2026-12-16.pptx",
    "age_hours": 3.0905555555555555,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -384,7 +384,7 @@
      "time": "2026-12-02 18:06:51",
      "status": "NO NEW DATA",
      "latest": "2026-10-01",
-     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Inflation_Update_2026-12-02.pptx"
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Inflation_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:06:51",
@@ -414,7 +414,7 @@
      "time": "2026-12-09 18:06:51",
      "status": "NO NEW DATA",
      "latest": "2026-10-01",
-     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Inflation_Update_2026-12-09.pptx"
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Inflation_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:06:51",
@@ -432,7 +432,7 @@
      "time": "2026-12-14 18:06:51",
      "status": "OK",
      "latest": "2026-11-01",
-     "message": "Inflation (CPI) NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Headline CPI, y/y % 2.6%; Headline CPI, m/m % 0.4% | new-release report: DIF_Inflation_Update_2026-12-14.pptx"
+     "message": "Inflation (CPI) NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Headline CPI, y/y % 2.6%; Headline CPI, m/m % 0.4% | new-release report: AIF_Inflation_Update_2026-12-14.pptx"
     },
     {
      "time": "2026-12-15 18:06:51",
@@ -444,17 +444,17 @@
      "time": "2026-12-16 18:06:51",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Inflation_Update_2026-12-16.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: AIF_Inflation_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Inflation (CPI)",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:06:51Z",
    "status": "NO NEW DATA",
-   "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Inflation_Update_2026-12-16.pptx",
+   "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: AIF_Inflation_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -481,7 +481,7 @@
    ],
    "release_received": "2026-12-14",
    "next_release": "2027-01-13",
-   "last_report": "DIF_Inflation_Update_2026-12-16.pptx",
+   "last_report": "AIF_Inflation_Update_2026-12-16.pptx",
    "age_hours": 3.0525,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -500,7 +500,7 @@
      "time": "2026-12-02 18:08:08",
      "status": "NO NEW DATA",
      "latest": "2026-07-01",
-     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-02.pptx"
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): AIF_GDP_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:08:08",
@@ -530,7 +530,7 @@
      "time": "2026-12-09 18:08:08",
      "status": "NO NEW DATA",
      "latest": "2026-07-01",
-     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-09.pptx"
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): AIF_GDP_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:08:08",
@@ -560,17 +560,17 @@
      "time": "2026-12-16 18:08:08",
      "status": "NO NEW DATA",
      "latest": "2026-07-01",
-     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-16.pptx"
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): AIF_GDP_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Real GDP",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:08:08Z",
    "status": "NO NEW DATA",
-   "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-16.pptx",
+   "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): AIF_GDP_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -593,7 +593,7 @@
    ],
    "release_received": null,
    "next_release": "2027-01-24",
-   "last_report": "DIF_GDP_Update_2026-12-16.pptx",
+   "last_report": "AIF_GDP_Update_2026-12-16.pptx",
    "age_hours": 3.031111111111111,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -612,7 +612,7 @@
      "time": "2026-12-02 18:10:25",
      "status": "NO NEW DATA",
      "latest": "2026-10-01",
-     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-02.pptx"
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): AIF_Jobs_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:10:25",
@@ -630,7 +630,7 @@
      "time": "2026-12-07 18:10:25",
      "status": "OK",
      "latest": "2026-11-01",
-     "message": "Jobs NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Unemployment rate 3.9%; Unemployment rate, change vs year ago -0.5 | new-release report: DIF_Jobs_Update_2026-12-07.pptx"
+     "message": "Jobs NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Unemployment rate 3.9%; Unemployment rate, change vs year ago -0.5 | new-release report: AIF_Jobs_Update_2026-12-07.pptx"
     },
     {
      "time": "2026-12-08 18:10:25",
@@ -642,7 +642,7 @@
      "time": "2026-12-09 18:10:25",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Jobs_Update_2026-12-09.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: AIF_Jobs_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:10:25",
@@ -672,17 +672,17 @@
      "time": "2026-12-16 18:10:25",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-16.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Jobs_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Jobs",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:10:25Z",
    "status": "NO NEW DATA",
-   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-16.pptx",
+   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Jobs_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -713,7 +713,7 @@
    ],
    "release_received": "2026-12-07",
    "next_release": "2027-01-06",
-   "last_report": "DIF_Jobs_Update_2026-12-16.pptx",
+   "last_report": "AIF_Jobs_Update_2026-12-16.pptx",
    "age_hours": 2.9930555555555554,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -732,7 +732,7 @@
      "time": "2026-12-02 18:12:42",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-02.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Consumer_Sentiment_Update_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:12:42",
@@ -762,7 +762,7 @@
      "time": "2026-12-09 18:12:42",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-09.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Consumer_Sentiment_Update_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:12:42",
@@ -792,17 +792,17 @@
      "time": "2026-12-16 18:12:42",
      "status": "NO NEW DATA",
      "latest": "2026-11-01",
-     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-16.pptx"
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Consumer_Sentiment_Update_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Consumer Sentiment",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:12:42Z",
    "status": "NO NEW DATA",
-   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-16.pptx",
+   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): AIF_Consumer_Sentiment_Update_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
@@ -821,7 +821,7 @@
    ],
    "release_received": null,
    "next_release": "2026-12-28",
-   "last_report": "DIF_Consumer_Sentiment_Update_2026-12-16.pptx",
+   "last_report": "AIF_Consumer_Sentiment_Update_2026-12-16.pptx",
    "age_hours": 2.955,
    "health": "healthy",
    "overdue_after_hours": 26.0
@@ -840,7 +840,7 @@
      "time": "2026-12-02 18:14:59",
      "status": "NO NEW DATA",
      "latest": "2026-12-02",
-     "message": "23 of 43 held stocks have an expected date through Jan 31, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-02.pptx"
+     "message": "23 of 43 held stocks have an expected date through Jan 31, 2027 | weekly report: AIF_Earnings_Calendar_2026-12-02.pptx"
     },
     {
      "time": "2026-12-03 18:14:59",
@@ -870,7 +870,7 @@
      "time": "2026-12-09 18:14:59",
      "status": "NO NEW DATA",
      "latest": "2026-12-09",
-     "message": "24 of 43 held stocks have an expected date through Feb 7, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-09.pptx"
+     "message": "24 of 43 held stocks have an expected date through Feb 7, 2027 | weekly report: AIF_Earnings_Calendar_2026-12-09.pptx"
     },
     {
      "time": "2026-12-10 18:14:59",
@@ -900,22 +900,22 @@
      "time": "2026-12-16 18:14:59",
      "status": "NO NEW DATA",
      "latest": "2026-12-16",
-     "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-16.pptx"
+     "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: AIF_Earnings_Calendar_2026-12-16.pptx"
     }
    ],
    "working": false,
    "next_run": null,
    "in_line": 0,
    "agent": "Earnings Calendar",
-   "program": "Macro Agent Program",
+   "program": "Archway Program",
    "generated": "2026-12-16T23:14:59Z",
    "status": "NO NEW DATA",
-   "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-16.pptx",
+   "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: AIF_Earnings_Calendar_2026-12-16.pptx",
    "warnings": [],
    "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
    "expected_every_hours": 24,
    "source": "Nasdaq earnings calendar",
-   "last_report": "DIF_Earnings_Calendar_2026-12-16.pptx",
+   "last_report": "AIF_Earnings_Calendar_2026-12-16.pptx",
    "latest_period": "2026-12-16",
    "latest_period_label": "Through Feb 14, 2027",
    "next_release": "2026-12-21",

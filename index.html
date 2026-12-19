@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Status · Demo Investment Fund</title>
+<title>Agent Status · Archway Investment Fund</title>
 <meta name="author" content="Luis Diaz Busquets, Christopher DeVito">
-<meta name="description" content="Public demo of a macro-monitoring AI agent program built as a university capstone. All data is invented.">
+<meta name="description" content="Archway Program status page for the Archway Investment Fund, Bryant University. Built by Luis Diaz Busquets and Christopher DeVito; faculty advisor Prof. Huan Kuang.">
 <meta name="theme-color" content="#2e271b">
 <script>(function () {   /* same rule as the LDB sites: light from 7 am to 7 pm on the visitor's device, dark otherwise; a manual pick lasts for the visit, until the next 7 am or 7 pm switch */
   var root = document.documentElement, q = /[?&]theme=(light|dark)/.exec(location.search);
@@ -15,15 +15,15 @@
     return null; }
   function apply(t) { var lt = t === 'light', prev = root.getAttribute('data-theme');
     root.classList.toggle('lt', lt); root.setAttribute('data-theme', t);
-    if (prev && prev !== t && window.onDemoTheme) window.onDemoTheme();   /* JS-drawn charts (market map) redraw in the new colours */
+    if (prev && prev !== t && window.onArchwayTheme) window.onArchwayTheme();   /* JS-drawn charts (market map) redraw in the new colours */
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = lt ? '#2e271b' : '#12110e';
     var b = document.getElementById('themeBtn'); if (b) b.setAttribute('aria-label', lt ? 'Switch to dark theme' : 'Switch to light theme'); }
   apply(chosen() || byHour());
   try { if (localStorage.getItem('cb') === 'on') root.setAttribute('data-cb', 'on'); } catch (e) {}   /* colorblind-friendly mode is remembered */
-  window.toggleTheme = function () { var next = root.classList.contains('lt') ? 'dark' : 'light';
+  window.archwayToggleTheme = function () { var next = root.classList.contains('lt') ? 'dark' : 'light';
     try { sessionStorage.setItem('theme', next + '|' + byHour()); } catch (e) {} q = null;
     root.classList.add('theming'); apply(next); setTimeout(function () { root.classList.remove('theming'); }, 700); };
-  document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('themeBtn'); if (b) { b.addEventListener('click', window.toggleTheme); apply(root.classList.contains('lt') ? 'light' : 'dark'); } });
+  document.addEventListener('DOMContentLoaded', function () { var b = document.getElementById('themeBtn'); if (b) { b.addEventListener('click', window.archwayToggleTheme); apply(root.classList.contains('lt') ? 'light' : 'dark'); } });
   setInterval(function () { if (!chosen()) apply(byHour()); }, 60000);   /* follows the clock while the page stays open */
 })();</script>
 <style>
@@ -464,9 +464,9 @@
   @media (max-width: 640px) { :root { --pad: 16px; }
     .brand .wordmark, .brand .rule { display: none; } .facts, .doc-head dl { grid-template-columns: 1fr 1fr; } .doc-text { padding: 4px 18px 24px; } }
 
-  .demo-banner { margin: 14px 0 4px; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
+  .pub-banner { margin: 14px 0 4px; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.45;
     background: #fff4d6; color: #5a4300; border: 1px solid #e8c66a; }
-  html:not(.lt) .demo-banner { background: #3a2f10; color: #f3dc9a; border-color: #6b5520; }
+  html:not(.lt) .pub-banner { background: #3a2f10; color: #f3dc9a; border-color: #6b5520; }
   #pf-refresh, #run-panel { display: none !important; }
 </style>
 </head>
@@ -474,8 +474,11 @@
 <header>
   <div class="wrap bar">
     <div class="brand">
+      <img class="seal" src="assets/bryant-seal-cream.png" alt="Bryant University seal">
+      <img class="wordmark" src="assets/bryant-wordmark-white.png" alt="Bryant University">
+      <div class="rule"></div>
       <div>
-        <div class="eyebrow">Demo Investment Fund</div>
+        <div class="eyebrow">Archway Investment Fund</div>
         <h1 id="title">Agent Status</h1>
       </div>
     </div>
@@ -499,18 +502,18 @@
 </nav>
 
 <main class="wrap">
-  <div class="demo-banner" role="note"><strong>Public demo.</strong> Every number on this page is invented. The agents ran against a simulated data feed, and the client, people and holdings were replaced. Snapshot of Dec 16, 2026; nothing here updates or runs.</div>
+  <div class="pub-banner" role="note"><strong>Public demo.</strong> Every number on this page is made up: the agents ran on a simulated data feed and the holdings are a sample portfolio. Snapshot of Dec 16, 2026; nothing here updates or runs.</div>
   <div class="err" id="err"></div>
 
   <div id="view-portfolio" hidden>
     <section class="section">
       <div class="section-head">
         <h2>Portfolio</h2>
-        <p id="pf-sub">The fund's holdings from the Dec 1 workbook, re-priced at current market prices.</p>
+        <p id="pf-sub">Archway's holdings from the Dec 1 workbook, re-priced at current market prices.</p>
       </div>
       <nav class="doc-tabs" id="pf-tabs" aria-label="Portfolio">
         <a href="#portfolio" id="pf-tab-eq">Equity</a>
-        <a href="#portfolio-fi" id="pf-tab-fi">Fixed Income (Demo)</a>
+        <a href="#portfolio-fi" id="pf-tab-fi">Fixed Income</a>
       </nav>
       <div class="pf-bar">
         <div class="grow" id="pf-asof">Loading prices…</div>
@@ -563,7 +566,7 @@
     <section class="section">
       <div class="section-head">
         <h2>Design Documents</h2>
-        <p>Everything needed to run, review and hand off the Macro Agent Program. New to it? Start with the Onboarding Guide. Agents covers each data agent; Reports &amp; Portfolio covers the summary deck and the portfolio.</p>
+        <p>Everything needed to run, review and hand off the Archway Program. New to it? Start with the Onboarding Guide. Agents covers each data agent; Reports &amp; Portfolio covers the summary deck and the portfolio.</p>
       </div>
       <nav class="doc-nav" id="doc-tabs" aria-label="Design documents"></nav>
       <div id="doc-view"></div>
@@ -576,13 +579,14 @@
 <footer>
   <div class="wrap">
     <div class="legend" id="legend"></div>
-    <p>Source: Federal Reserve Economic Data (FRED), Federal Reserve Bank of St. Louis. The agents retrieve and calculate data; all interpretation remains with the Demo Investment Fund team. This page refreshes automatically.</p>
+    <p>Source: Federal Reserve Economic Data (FRED), Federal Reserve Bank of St. Louis. The agents retrieve and calculate data; all interpretation remains with the Archway Investment Fund team. This page refreshes automatically.</p>
     <details class="credits">
       <summary>About this project</summary>
       <div class="credits-body">
-        <p>This is a public demo of a university capstone project. Every number on this site is invented.</p>
+        <p>The Archway Program was built for the Archway Investment Fund at Bryant University.</p>
         <ul>
           <li><span>Built by</span> <a href="https://www.linkedin.com/in/luis-diaz-busquets" target="_blank" rel="noopener noreferrer">Luis Diaz Busquets</a> and <a href="https://www.linkedin.com/in/christopher-jo-devito/" target="_blank" rel="noopener noreferrer">Christopher DeVito</a></li>
+          <li><span>Faculty advisor</span> <a href="https://www.linkedin.com/in/huankuang/" target="_blank" rel="noopener noreferrer">Prof. Huan Kuang</a></li>
         </ul>
       </div>
     </details>
@@ -671,7 +675,7 @@ const TITLES = { portfolio: "Portfolio", status: "Agent Status", reports: "Repor
 function setTitle() {
   const cur = document.querySelector("nav.tabs a[aria-current]"), t = TITLES[cur ? cur.id.slice(4) : "status"];
   document.getElementById("title").textContent = t + (PREVIEW ? " (Preview Data)" : "");
-  document.title = t + " · Demo Investment Fund";
+  document.title = t + " · Archway Investment Fund";
 }
 
 // ---------- Error notifications ----------
@@ -679,7 +683,7 @@ function setTitle() {
 // hides it for this visit only: opening, reloading or coming back to the page shows it again until it is fixed.
 const notes = {};
 let hushed = [];   // kept in memory on purpose
-try { localStorage.removeItem("demo-dismissed"); } catch (e) {}   // left by an earlier version
+try { localStorage.removeItem("archway-dismissed"); } catch (e) {}   // left by an earlier version
 function dropNote(id) {
   const n = notes[id]; if (!n) return;
   delete notes[id]; n.classList.add("out"); setTimeout(() => n.remove(), 160);
@@ -852,7 +856,7 @@ async function load() {
     err.style.display = "none";
     const preview = /preview/i.test(data.title);
     PREVIEW = preview; setTitle();
-    document.getElementById("checked").textContent = "Demo snapshot · " + clock(data.checked);
+    document.getElementById("checked").textContent = "Snapshot · " + clock(data.checked);
     // Redraw only when something visible changed: open details stay open and animations keep running
     AGENTS = data.agents; tick(); notify(data.agents, data.limits);
     const sig = JSON.stringify(data.agents.map(a => ({ ...a, age_hours: ago(a.age_hours) })));
@@ -930,7 +934,7 @@ async function showDoc(key) {
   for (const [k, v] of d.facts) { const g = el("div"); g.append(el("dt", null, k), el("dd", null, v)); dl.append(g); }
   head.append(dl);
   if (d.open && d.open.length) {
-    const q = el("div", "questions"); q.append(el("b", null, "Open questions for the fund"));
+    const q = el("div", "questions"); q.append(el("b", null, "Open questions for Archway"));
     const ul = el("ul"); for (const x of d.open) ul.append(el("li", null, x)); q.append(ul); head.append(q);
   }
   const act = el("div", "actions");
@@ -1048,7 +1052,7 @@ async function generate(a, btn) {
   delete armed[a.key];
   btn.disabled = true; btn.textContent = "Starting…";
   try {
-    const res = await fetch("/api/reports/run", { method: "POST", headers: { "Content-Type": "application/json", "X-Demo": "1" }, body: JSON.stringify({ agent: a.key }) });
+    const res = await fetch("/api/reports/run", { method: "POST", headers: { "Content-Type": "application/json", "X-Archway": "1" }, body: JSON.stringify({ agent: a.key }) });
     if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error(b.error || "HTTP " + res.status); }
   } catch (e) {
     a.job = { state: "failed", finished: new Date().toISOString(), message: e.message };
@@ -1507,7 +1511,7 @@ async function loadPortfolio() {
 document.getElementById("pf-refresh").addEventListener("click", async () => {
   const b = document.getElementById("pf-refresh"); b.disabled = true;
   try {
-    await fetch("/api/portfolio/refresh", { method: "POST", headers: { "Content-Type": "application/json", "X-Demo": "1" }, body: "{}" });
+    await fetch("/api/portfolio/refresh", { method: "POST", headers: { "Content-Type": "application/json", "X-Archway": "1" }, body: "{}" });
   } catch (e) { showPfErr("Could not start a refresh: " + e.message); }
   setTimeout(() => { b.disabled = false; loadPortfolio(); }, 800);
 });
@@ -1617,7 +1621,7 @@ function renderEquity() {
       onClick: secW[s.sector] ? () => { pfScope = s.sector; pfSel = null; renderEquity(); } : null,
       title: `${s.sector}: ${fmtPct(s.weight, 2)} (limits ${fmtPct(s.min)}–${fmtPct(s.max)}, target ${fmtPct(s.target)}, SPY ${fmtPct(s.spy)})` }));
     wp.append(bars);
-    wp.append(el("div", "note", "Bar = Demo weight at live prices (ETFs count toward their sector). Grey band = IPS range. Dark tick = SPY weight. Click a sector to open it."));
+    wp.append(el("div", "note", "Bar = Archway weight at live prices (ETFs count toward their sector). Grey band = IPS range. Dark tick = SPY weight. Click a sector to open it."));
   } else {
     const secRow = d.sectors.find(s => s.sector === pfScope);
     wp.append(el("h3", null, pfScope === "ETFs" ? "ETF weights" : "Holdings in " + pfScope));
@@ -1778,14 +1782,13 @@ function sectorTable(secs) {
 function renderFI() {
   const root = document.getElementById("pf-fi"), f = PF.fi, bi = PF.base_index;
   root.replaceChildren();
-  root.append(el("div", "demo-banner", f.label + ". The ETF prices are real and live; the share counts are made up from demo weights, so values are illustrative."));
   const hs = f.holdings, held = hs.filter(h => h.ticker !== "CASH");
   const val = valueSeries(hs), n = val.length;
   const top = held.slice().sort((a, b) => b.weight - a.weight)[0];
   const g = el("div", "kpis");
   g.append(
-    kpi("Demo market value (live)", fmtM(f.market_value), (f.mv_is_real ? "Starts from the real FI total at Dec 1: " : "Starts from the board value: ") + fmtM(f.market_value_base)),
-    kpi("Since Dec 1", fmtPct(f.change_pct, 2, true), "demo shares × live ETF prices", dirCls(f.change_pct)),
+    kpi("Market value (live)", fmtM(f.market_value), "Dec 1 value: " + fmtM(f.market_value_base)),
+    kpi("Since Dec 1", fmtPct(f.change_pct, 2, true), "shares × live ETF prices", dirCls(f.change_pct)),
     kpi("Today", fmtPct(val[n - 1] / val[n - 2] - 1, 2, true), fmtUsd(val[n - 1] - val[n - 2]), dirCls(val[n - 1] / val[n - 2] - 1)),
     kpi("Duration vs benchmark", f.duration.toFixed(2) + " yrs", `benchmark ${f.bench_duration.toFixed(2)} · ${held.length} ETFs · largest ${top.ticker} ${fmtPct(top.weight, 0)}`));
   root.append(g);
@@ -1803,14 +1806,14 @@ function renderFI() {
     cp.append(el("div", "note", "Real ETF price history (Yahoo Finance). Benchmark: AGG (iShares Core US Aggregate Bond ETF)."));
   } else {
     const fv = chainValue(hs.map(h => rd.get(h)), hs.map(h => h.shares || 0));
-    cp = perfPanel({ rd, title: "Demo FI portfolio vs AGG", name: "FI demo", values: fv, bench: agg, lead: `${fmtUsd(f.market_value)} (demo)`,
-      pxName: "FI demo value", pxFmt: compactUsd, pxTip: v => fmtUsd(v), redraw: renderFI });
-    cp.append(el("div", "note", "Demo share counts × real ETF prices. Benchmark: AGG (iShares Core US Aggregate Bond ETF). Click an ETF below to chart it."));
+    cp = perfPanel({ rd, title: "Fixed income portfolio vs AGG", name: "Fixed income", values: fv, bench: agg, lead: `${fmtUsd(f.market_value)}`,
+      pxName: "Fixed income value", pxFmt: compactUsd, pxTip: v => fmtUsd(v), redraw: renderFI });
+    cp.append(el("div", "note", "Share counts × ETF prices. Benchmark: AGG (iShares Core US Aggregate Bond ETF). Click an ETF below to chart it."));
   }
   grid.append(cp);
 
   const wp = el("div", "panel");
-  wp.append(el("h3", null, "Sector weights vs benchmark (demo)"));
+  wp.append(el("h3", null, "Sector weights vs benchmark"));
   const bars = el("div", "bars"); bars.style.marginTop = "12px";
   const scale = Math.max(...f.sectors.map(s => Math.max(s.portfolio, s.benchmark))) * 1.05;
   for (const s of f.sectors) bars.append(weightRow(s.sector, s.portfolio, scale, { spy: s.benchmark, right: [el("b", null, fmtPct(s.portfolio)), document.createTextNode(" · bench " + fmtPct(s.benchmark))] }));
@@ -1828,23 +1831,23 @@ function renderFI() {
     row.append(el("div", "nm", r.bucket), tr, vv); kb.append(row);
   }
   wp.append(kb);
-  wp.append(el("div", "note", "Dark tick = benchmark weight. Key rate profiles are typical for each ETF type (demo). Positive = more sensitive to that part of the curve than the benchmark."));
+  wp.append(el("div", "note", "Dark tick = benchmark weight. Key rate profiles are typical for each ETF type. Positive = more sensitive to that part of the curve than the benchmark."));
   grid.append(wp);
   root.append(grid);
 
   root.append(mapPanel({
-    title: "Market map: demo FI ETFs", caps: FI_CAPS,
+    title: "Market map: fixed income ETFs", caps: FI_CAPS,
     groups: () => groupBy(held, h => h.sector).map(([s, list]) => ({ name: s, list })),
     onPick: h => { fiSel = h.ticker; renderFI(); toChart(); },
     tip: (h, chg, per) => [el("div", "tt", `${h.ticker} · ${h.name}`), tipRow(per === "1D" ? "Today" : per, fmtPct(chg, 2, true), dirCls(chg)),
-      tipRow("Price", fmtPx(h.live_price)), tipRow("Demo value", fmtUsd(h.mv_live)), tipRow("% of FI", fmtPct(h.weight, 2)), tipRow("OAD", h.oad.toFixed(2))],
-    note: "Tile size = demo market value; colour = real ETF price change (scale is tighter than equity because bond ETFs move less). Click a tile to chart it.",
+      tipRow("Price", fmtPx(h.live_price)), tipRow("Value", fmtUsd(h.mv_live)), tipRow("% of FI", fmtPct(h.weight, 2)), tipRow("OAD", h.oad.toFixed(2))],
+    note: "Tile size = market value; colour = real ETF price change (scale is tighter than equity because bond ETFs move less). Click a tile to chart it.",
   }));
 
   const ts = el("div", "pf-section");
-  ts.append(el("h3", null, "Holdings (demo weights, live prices)"));
+  ts.append(el("h3", null, "Holdings (live prices)"));
   const wrap = el("div", "tbl-wrap"), t = el("table", "hold"), head = el("tr");
-  const cols = [["ticker", "ETF", "l"], ["sector", "Sector", "l"], ["shares", "Demo shares"], ["base_price", "Dec 1 price"], ["live_price", "Live price"],
+  const cols = [["ticker", "ETF", "l"], ["sector", "Sector", "l"], ["shares", "Shares"], ["base_price", "Dec 1 price"], ["live_price", "Live price"],
                 ["chg_since", "Since Dec 1"], ["chg_day", "Today"], ["mv_live", "Market value"], ["weight", "% of FI"], ["oad", "OAD"]];
   for (const [key, label, al] of cols) {
     const th = el("th", (al || "") + (fiSort.key === key ? " sorted" + (fiSort.asc ? " asc" : "") : ""), label);
@@ -1884,7 +1887,7 @@ function renderFI() {
     void toast.offsetWidth; toast.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove("show"), 2600);
   });
 })();
-window.onDemoTheme = () => { if (PF) renderPortfolio(); };   // the theme button and the 7 AM / 7 PM switch redraw the map
+window.onArchwayTheme = () => { if (PF) renderPortfolio(); };   // the theme button and the 7 AM / 7 PM switch redraw the map
 
 // ---------- Back to top ----------
 (function () {

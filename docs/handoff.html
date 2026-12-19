@@ -1,0 +1,82 @@
+<h2 id="overview">Overview</h2>
+<p>This is the plan for handing the Archway Program to the next students, and for connecting it to Archway's two master workbooks (Equity and Fixed Income) so it uses current numbers instead of a frozen copy. The goal is that the program keeps running, and stays correct, without the people who built it.</p>
+<ul><li><strong>Today:</strong> eight data agents run daily on one student's computer. The status page, report decks and design documents are complete. The portfolio uses a frozen Dec 1 copy of the Equity workbook, re-priced at live prices. Fixed income is a demo.</li><li><strong>After handoff:</strong> a named owner runs the program from the Onboarding Guide and Runbook. The portfolio reads the newest Equity and Fixed Income master workbooks from Archway's Google Drive folder, so both are real and current.</li><li><strong>No Bloomberg API:</strong> Bloomberg's data feeds cost too much. The masters already pull from Bloomberg inside Excel, and Archway already uploads them to Google Drive. The program reads those uploads.</li><li><strong>Accounts:</strong> the FRED key, GitHub repositories and computer login are the authors' personal accounts today. Part 4 lists what Archway or Bryant must replace before cut-over.</li><li><strong>Bridge to Archway:</strong> Prof. Huan Kuang presents the program to Archway and is the contact for the link until Archway names its own.</li></ul>
+<h2 id="part-1-people">Part 1. People and roles</h2>
+<table><thead><tr><th>Role</th><th>Who</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Authors</td><td>Luis Diaz Busquets, Christopher DeVito</td><td>Built the program; run the handoff; answer questions during the overlap period</td></tr>
+<tr><td>Faculty advisor and Archway contact</td><td>Prof. Huan Kuang</td><td>Presents the program to Archway and hands it to them; approves the handoff; arranges access to Archway's Google Drive folder; passes questions and layout changes between Archway and the owner</td></tr>
+<tr><td>Next owner(s)</td><td>To be named</td><td>Runs the weekly routine and reviews every report before it is shared</td></tr>
+<tr><td>Archway data contact</td><td>Prof. Huan Kuang for now (Archway may name someone later)</td><td>Keeps the uploads coming as .xlsx files; tells the owner when a master's layout changes</td></tr>
+</tbody></table>
+<h2 id="part-2-timeline">Part 2. Handoff timeline</h2>
+<table><thead><tr><th>Phase</th><th>When</th><th>What happens</th><th>Done when</th></tr></thead><tbody>
+<tr><td>1. Document</td><td>Now (December)</td><td>Code backed up to the private GitHub repositories; Start here guides written</td><td>Everything pushed; guides on the status page</td></tr>
+<tr><td>2. Decide</td><td>Before the end of the semester</td><td>Prof. Kuang presents the program to Archway. Name the next owner(s). Decide where the program runs: a student's computer or a shared lab computer (recommended, so it does not depend on one person being logged on)</td><td>Names and computer agreed with Prof. Kuang</td></tr>
+<tr><td>3. Link the masters</td><td>Start of next semester</td><td>Get read access to Archway's Google Drive folder through Prof. Kuang for a shared fund Google account (Part 4), sync it (Part 3), and switch the portfolio from the frozen copy to the newest uploads, Equity first, then Fixed Income</td><td>Portfolio tab shows today's holdings for both, with no DEMO banner</td></tr>
+<tr><td>4. Shadow</td><td>Two Wednesdays</td><td>The next owner watches the authors run and review the week; then the next owner runs it while the authors watch</td><td>Two clean Wednesdays run by the next owner</td></tr>
+<tr><td>5. Cut over</td><td>After phase 4</td><td>Work through the handoff checklist in the Onboarding Guide; replace the authors' FRED key, GitHub ownership and computer login (Part 4); the old computer's schedules are turned off</td><td>Checklist complete and signed off by Prof. Kuang</td></tr>
+<tr><td>6. Support</td><td>Rest of the semester</td><td>Authors answer questions; the Runbook is updated with anything that was unclear</td><td>No open questions</td></tr>
+</tbody></table>
+<h2 id="part-3-linking-the-master-workbooks">Part 3. Linking the master workbooks</h2>
+<p>Archway's Equity and Fixed Income masters are Excel workbooks whose prices come from Bloomberg formulas, and Archway uploads them straight to Google Drive. An Excel file saved on the Terminal computer keeps the last calculated value of every formula, and the program already reads those stored values (it never recalculates). So the program does not need Bloomberg or the Terminal: it only needs the newest uploaded file.</p>
+<table><thead><tr><th>Option</th><th>How it works</th><th>Verdict</th></tr></thead><tbody>
+<tr><td><strong>A. Google Drive for desktop (recommended)</strong></td><td>Prof. Kuang has Archway share the upload folder (view only) with the program owner. Google Drive for desktop on the program's computer keeps a synced copy of that folder. The program reads the newest Equity and Fixed Income .xlsx from it.</td><td>Free, no code at Archway, no change to how Archway works today. Numbers are as fresh as the last upload</td></tr>
+<tr><td>B. A + export macro, for fresher numbers</td><td>Optional later: a short macro in each master saves a values-only CSV of an <em>Export</em> sheet into the same Drive folder every 15 minutes while the master is open on the Terminal computer (appendix).</td><td>Use only if uploads are not frequent enough. Needs macros allowed on the Terminal computer</td></tr>
+<tr><td>C. Google Apps Script</td><td>A script attached to the Drive folder runs on a timer.</td><td>Helpful as an add-on, not as the link: it can email the owner and Prof. Kuang when a new master arrives or when none has arrived for two business days. It cannot refresh Bloomberg numbers; Bloomberg formulas do not run in Google Sheets</td></tr>
+<tr><td>D. Google Drive API</td><td>The program downloads the files itself with a Google sign-in.</td><td>Works without the desktop app, but needs a Google Cloud project and a stored sign-in token. More to hand off than option A</td></tr>
+<tr><td>E. Bloomberg API</td><td>The program asks Bloomberg directly.</td><td>Rejected: Bloomberg's data feeds cost too much</td></tr>
+</tbody></table>
+<p><strong>How option A fits together:</strong></p>
+<ol><li><strong>Uploads stay .xlsx.</strong> Archway keeps uploading the Excel files as they do now. They must not be converted to Google Sheets (Drive setting "Convert uploads" off, and no editing in Sheets), because Sheets cannot run Bloomberg formulas and would replace the numbers with errors.</li><li><strong>Access.</strong> Prof. Kuang asks Archway to share the folder with the program owner, view only. The owner never needs edit rights.</li><li><strong>Sync.</strong> Install Google Drive for desktop on the program's computer, signed in as the owner, and make the shared folder available offline. It appears as a normal folder, for example <em>G:\Shared drives\Archway</em> or a shortcut under <em>G:\My Drive</em>.</li><li><strong>Program side.</strong> A new config entry names that folder and a file-name pattern for each master (for example, files with "Equity" or "Fixed Income" in the name). The existing equity reader reads the newest Equity file in place of the frozen copy. A new reader for the Fixed Income master replaces <em>portfolio/fi_demo.py</em>, and the DEMO banner comes off. The live tab, deck, compliance checks and charts stay the same.</li><li><strong>Freshness.</strong> The Portfolio tab shows the date and time of the file it used. If the newest file is older than two business days, it shows a warning instead of silently using old numbers.</li><li><strong>One-way only.</strong> The program reads the files. It never edits, moves or uploads anything in Archway's folder.</li></ol>
+<h2 id="part-4-accounts-and-keys">Part 4. Accounts and keys the university must replace</h2>
+<p>Every login the program uses today belongs to one of the authors personally. Before cut-over, each one is replaced with an account that Archway or Bryant controls, so the program does not stop when a student graduates. None of these cost money. Keys are never written into code, documents or GitHub; each one is set on the program's computer only.</p>
+<table><thead><tr><th>Service</th><th>Used for</th><th>Today</th><th>Replace with</th><th>When</th></tr></thead><tbody>
+<tr><td>FRED API key</td><td>Data for seven of the eight agents (the Earnings Calendar needs no key)</td><td>An author's personal key</td><td>A new free key (fredaccount.stlouisfed.org/apikeys) registered to a fund or Bryant email, set as <em>FRED_API_KEY</em> on the program's computer (Onboarding Guide, Part 3). The authors then delete their key from the old computer</td><td>Phase&nbsp;5</td></tr>
+<tr><td>GitHub repositories</td><td>Code backup and history (private)</td><td>Under an author's personal GitHub account</td><td>Transfer the three repositories to a GitHub organization owned by Archway or Bryant (repository Settings, Transfer ownership), or at minimum add the next owner as an administrator. History is kept</td><td>Phase&nbsp;5</td></tr>
+<tr><td>Google account for the Drive sync</td><td>Reading the master workbooks (Part 3)</td><td>Not set up yet</td><td>A shared fund account that survives handoffs, rather than a personal student account. Archway shares the folder with that account, view only</td><td>Phase&nbsp;3</td></tr>
+<tr><td>Windows login on the program's computer</td><td>Running the scheduled tasks</td><td>An author's student login</td><td>The next owner's login, or a shared lab account if the program moves to a lab computer (Phase 2)</td><td>Phase&nbsp;5</td></tr>
+<tr><td>Yahoo Finance prices</td><td>Live portfolio prices</td><td>No account or key</td><td>Nothing to replace</td><td>-</td></tr>
+<tr><td>Bloomberg</td><td>Only inside Archway's master workbooks</td><td>Archway's Terminal subscription</td><td>Nothing: the program never connects to Bloomberg</td><td>-</td></tr>
+</tbody></table>
+<h2 id="part-5-checks-before-going-live">Part 5. Checks before going live</h2>
+<ul><li><strong>Archway's approval:</strong> Prof. Kuang presents the program and the data link to Archway and confirms they agree to share the folder (view only).</li><li><strong>Bloomberg terms:</strong> Prof. Kuang confirms with Archway and Bryant's Bloomberg contact that using the uploaded values on a local page for fund members is allowed under Bryant's subscription. Do not publish the values or push them to GitHub (the data folder is git-ignored).</li><li><strong>File layout:</strong> get one current upload of each master and check that the readers find every label. The Fixed Income master has not been seen yet, so its reader is written from that first file.</li><li><strong>Upload rhythm:</strong> find out how often Archway uploads each master (daily, weekly, after trades). That decides whether option B is needed.</li><li><strong>Parallel run:</strong> for one week, compare the program's totals with the masters' own: market value, weights, sector totals.</li><li><strong>Failure behaviour:</strong> pause syncing and confirm the Portfolio tab warns that the file is old.</li></ul>
+<h2 id="part-6-open-decisions">Part 6. Open decisions</h2>
+<ul><li>Who are the next owner(s)? Will Archway name its own data contact, or does Prof. Kuang stay the bridge?</li><li>Student computer or shared lab computer?</li><li>How often does Archway upload each master, and is that fresh enough?</li><li>Which Google account owns the sync on the program's computer? A shared fund account that survives handoffs is recommended (Part 4).</li><li>Which GitHub organization (Archway or Bryant) should own the three repositories, and which email should register the FRED key?</li><li>How long do the authors stay available after cut-over?</li></ul>
+<h2 id="appendix-export-macro">Appendix. Optional export macro (draft)</h2>
+<p>Only needed for option B. A draft for the master workbooks, to be tested on a copy first; it has not been run against the real masters. Paste it into a new module (Alt+F11, Insert, Module), set the folder and file name, and save the workbook as .xlsm. Run <em>StartArchwayExport</em> once after opening the workbook; <em>StopArchwayExport</em> stops it.</p>
+<pre>' ArchwayExport: saves the Export sheet as values to the Google Drive folder every 15 minutes
+Const EXPORT_SHEET As String = "Export"
+' Synced Google Drive folder; use fi_snapshot.csv in the Fixed Income master
+Const OUT_FILE As String = "G:\Shared drives\Archway\equity_snapshot.csv"
+Const EVERY_MIN As Integer = 15
+Dim NextRun As Date
+
+Sub StartArchwayExport()
+    ExportSnapshot
+End Sub
+
+Sub ExportSnapshot()
+    Dim src As Worksheet, tmp As Workbook
+    On Error GoTo Done
+    Set src = ThisWorkbook.Worksheets(EXPORT_SHEET)
+    ' skip while Bloomberg is still loading, so a half-filled copy is never saved
+    If Application.WorksheetFunction.CountIf(src.UsedRange, "#N/A Requesting*") = 0 Then
+        src.Range("B1").Value = Now                     ' as-of time
+        src.Copy                                        ' new workbook holding only the Export sheet
+        Set tmp = ActiveWorkbook
+        With tmp.Worksheets(1).UsedRange: .Value = .Value: End With   ' values only, no formulas
+        Application.DisplayAlerts = False
+        tmp.SaveAs OUT_FILE, xlCSVUTF8                  ' overwrites the previous snapshot
+        tmp.Close False
+        Application.DisplayAlerts = True
+    End If
+Done:
+    Application.DisplayAlerts = True
+    NextRun = Now + TimeSerial(0, EVERY_MIN, 0)
+    Application.OnTime NextRun, "ExportSnapshot"
+End Sub
+
+Sub StopArchwayExport()
+    On Error Resume Next
+    Application.OnTime NextRun, "ExportSnapshot", , False
+End Sub</pre>

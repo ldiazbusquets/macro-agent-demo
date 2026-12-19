@@ -7,9 +7,9 @@
   "generated": "2026-12-17T02:05:00+00:00",
   "prices_as_of": "2026-12-16T21:00:00+00:00",
   "base_date": "2026-11-30",
-  "workbook": "Demo_Equity_Workbook_2026-12-01.xlsx",
+  "workbook": "the sample equity workbook",
   "workbook_as_of": "2026-12-01",
-  "price_source": "simulated prices (demo data)",
+  "price_source": "simulated prices",
   "failed": [],
   "notes": [
    "Share counts are from the workbook at the Dec 1 close and are held constant; trades after Dec 1 are not reflected, so longer ranges show how today's holdings would have done, not the fund's actual history.",
@@ -52019,12 +52019,12 @@
   ],
   "fi": {
    "demo": true,
-   "label": "DEMO: illustrative fixed income data, not the fund's actual holdings",
+   "label": "DEMO: illustrative fixed income data, not Archway's actual holdings",
    "market_value_base": 840000.0,
-   "market_value": 837337.11,
+   "market_value": 832322.66,
    "mv_is_real": true,
-   "change_pct": -0.00317,
-   "duration": 5.837,
+   "change_pct": -0.00914,
+   "duration": 5.765,
    "bench_duration": 6.1,
    "buckets": [
     "6M",
@@ -52037,65 +52037,65 @@
    "krd": [
     {
      "bucket": "6M",
-     "portfolio": 0.1628,
+     "portfolio": 0.1596,
      "benchmark": 0.15,
-     "diff": 0.0128
+     "diff": 0.0096
     },
     {
      "bucket": "2Y",
-     "portfolio": 0.8493,
+     "portfolio": 0.8677,
      "benchmark": 0.75,
-     "diff": 0.0993
+     "diff": 0.1177
     },
     {
      "bucket": "5Y",
-     "portfolio": 1.8461,
+     "portfolio": 1.3919,
      "benchmark": 1.55,
-     "diff": 0.2961
+     "diff": -0.1581
     },
     {
      "bucket": "10Y",
-     "portfolio": 1.4675,
+     "portfolio": 1.0879,
      "benchmark": 1.75,
-     "diff": -0.2825
+     "diff": -0.6621
     },
     {
      "bucket": "20Y",
-     "portfolio": 0.7318,
+     "portfolio": 1.0463,
      "benchmark": 0.95,
-     "diff": -0.2182
+     "diff": 0.0963
     },
     {
      "bucket": "30Y",
-     "portfolio": 0.7796,
+     "portfolio": 1.2111,
      "benchmark": 0.95,
-     "diff": -0.1704
+     "diff": 0.2611
     }
    ],
    "sectors": [
     {
      "sector": "Treasury",
-     "portfolio": 0.4307,
+     "portfolio": 0.3199,
      "benchmark": 0.44,
-     "active": -0.0093
+     "active": -0.1201
     },
     {
      "sector": "Agency",
-     "portfolio": 0.05,
+     "portfolio": 0.1021,
      "benchmark": 0.04,
-     "active": 0.01
+     "active": 0.0621
     },
     {
      "sector": "IG Corporate",
-     "portfolio": 0.252,
+     "portfolio": 0.4368,
      "benchmark": 0.25,
-     "active": 0.002
+     "active": 0.1868
     },
     {
      "sector": "MBS",
-     "portfolio": 0.2604,
+     "portfolio": 0.1413,
      "benchmark": 0.25,
-     "active": 0.0104
+     "active": -0.1087
     },
     {
      "sector": "ABS/CMBS",
@@ -52105,47 +52105,47 @@
     },
     {
      "sector": "Cash",
-     "portfolio": 0.0069,
+     "portfolio": -0.0001,
      "benchmark": 0.0,
-     "active": 0.0069
+     "active": -0.0001
     }
    ],
    "scenarios": [
     {
      "shift_bp": -200,
-     "port_pct": 0.11683,
+     "port_pct": 0.11537,
      "bench_pct": 0.12209,
-     "port_usd": 98133.14627
+     "port_usd": 96911.43175
     },
     {
      "shift_bp": -100,
-     "port_pct": 0.05839,
+     "port_pct": 0.05767,
      "bench_pct": 0.06102,
-     "port_usd": 49049.40057
+     "port_usd": 48438.96794
     },
     {
      "shift_bp": -50,
-     "port_pct": 0.02919,
+     "port_pct": 0.02883,
      "bench_pct": 0.03051,
-     "port_usd": 24520.40714
+     "port_usd": 24215.29698
     },
     {
      "shift_bp": 50,
-     "port_pct": -0.02918,
+     "port_pct": -0.02882,
      "bench_pct": -0.03049,
-     "port_usd": -24511.82086
+     "port_usd": -24206.92302
     },
     {
      "shift_bp": 100,
-     "port_pct": -0.05835,
+     "port_pct": -0.05763,
      "bench_pct": -0.06098,
-     "port_usd": -49015.05543
+     "port_usd": -48405.47206
     },
     {
      "shift_bp": 200,
-     "port_pct": -0.11666,
+     "port_pct": -0.11521,
      "bench_pct": -0.12191,
-     "port_usd": -97995.76573
+     "port_usd": -96777.44825
     }
    ],
    "holdings": [
@@ -52162,11 +52162,11 @@
       0.295,
       0.0
      ],
-     "shares": 405.22,
+     "shares": 80.07,
      "base_price": 415.42,
      "live_price": 426.28,
-     "mv_base": 168336.0,
-     "mv_live": 172736.68,
+     "mv_base": 33264.0,
+     "mv_live": 34133.59,
      "chg_since": 0.026142,
      "chg_day": 0.002847,
      "stale": false,
@@ -52936,7 +52936,7 @@
       425.07,
       426.28
      ],
-     "weight": 0.206293
+     "weight": 0.04101
     },
     {
      "ticker": "IEI",
@@ -52951,11 +52951,11 @@
       0.0,
       0.0
      ],
-     "shares": 509.38,
+     "shares": 374.46,
      "base_price": 202.34,
      "live_price": 199.86,
-     "mv_base": 103068.0,
-     "mv_live": 101804.74,
+     "mv_base": 75768.0,
+     "mv_live": 74839.34,
      "chg_since": -0.012257,
      "chg_day": -0.014691,
      "stale": false,
@@ -53725,7 +53725,7 @@
       202.84,
       199.86
      ],
-     "weight": 0.121582
+     "weight": 0.089916
     },
     {
      "ticker": "IGIB",
@@ -53740,11 +53740,11 @@
       0.0,
       0.0
      ],
-     "shares": 379.65,
+     "shares": 248.94,
      "base_price": 154.88,
      "live_price": 159.1,
-     "mv_base": 58800.0,
-     "mv_live": 60402.12,
+     "mv_base": 38556.0,
+     "mv_live": 39606.53,
      "chg_since": 0.027247,
      "chg_day": -0.012782,
      "stale": false,
@@ -54514,7 +54514,7 @@
       161.16,
       159.1
      ],
-     "weight": 0.072136
+     "weight": 0.047586
     },
     {
      "ticker": "SPMB",
@@ -54529,11 +54529,11 @@
       0.295,
       0.0
      ],
-     "shares": 328.51,
+     "shares": 556.82,
      "base_price": 153.42,
      "live_price": 151.78,
-     "mv_base": 50400.0,
-     "mv_live": 49861.24,
+     "mv_base": 85428.0,
+     "mv_live": 84514.81,
      "chg_since": -0.01069,
      "chg_day": -0.002169,
      "stale": false,
@@ -55303,7 +55303,7 @@
       152.11,
       151.78
      ],
-     "weight": 0.059547
+     "weight": 0.101541
     },
     {
      "ticker": "IEF",
@@ -55318,11 +55318,11 @@
       0.0,
       0.0
      ],
-     "shares": 452.62,
+     "shares": 325.38,
      "base_price": 98.36,
      "live_price": 95.99,
-     "mv_base": 44520.0,
-     "mv_live": 43447.28,
+     "mv_base": 32004.0,
+     "mv_live": 31232.86,
      "chg_since": -0.024095,
      "chg_day": -0.005182,
      "stale": false,
@@ -56092,7 +56092,7 @@
       96.49,
       95.99
      ],
-     "weight": 0.051887
+     "weight": 0.037525
     },
     {
      "ticker": "TLT",
@@ -56107,11 +56107,11 @@
       6.93,
       9.075
      ],
-     "shares": 216.37,
+     "shares": 189.97,
      "base_price": 194.11,
      "live_price": 196.02,
-     "mv_base": 42000.0,
-     "mv_live": 42413.27,
+     "mv_base": 36876.0,
+     "mv_live": 37238.85,
      "chg_since": 0.00984,
      "chg_day": -0.003305,
      "stale": false,
@@ -56881,7 +56881,7 @@
       196.67,
       196.02
      ],
-     "weight": 0.050653
+     "weight": 0.044741
     },
     {
      "ticker": "SHY",
@@ -56896,11 +56896,11 @@
       0.0,
       0.0
      ],
-     "shares": 98.09,
+     "shares": 129.48,
      "base_price": 385.35,
      "live_price": 385.38,
-     "mv_base": 37800.0,
-     "mv_live": 37802.94,
+     "mv_base": 49896.0,
+     "mv_live": 49899.88,
      "chg_since": 7.8e-05,
      "chg_day": -0.005189,
      "stale": false,
@@ -57670,7 +57670,7 @@
       387.39,
       385.38
      ],
-     "weight": 0.045147
+     "weight": 0.059953
     },
     {
      "ticker": "SUSC",
@@ -57685,11 +57685,11 @@
       1.224,
       0.68
      ],
-     "shares": 202.4,
+     "shares": 160.08,
      "base_price": 182.61,
      "live_price": 179.3,
-     "mv_base": 36960.0,
-     "mv_live": 36290.06,
+     "mv_base": 29232.0,
+     "mv_live": 28702.14,
      "chg_since": -0.018126,
      "chg_day": -0.007088,
      "stale": false,
@@ -58459,7 +58459,7 @@
       180.58,
       179.3
      ],
-     "weight": 0.04334
+     "weight": 0.034484
     },
     {
      "ticker": "SPSB",
@@ -58474,11 +58474,11 @@
       0.0,
       0.0
      ],
-     "shares": 162.18,
+     "shares": 406.99,
      "base_price": 217.54,
      "live_price": 211.45,
-     "mv_base": 35280.0,
-     "mv_live": 34292.34,
+     "mv_base": 88536.0,
+     "mv_live": 86057.45,
      "chg_since": -0.027995,
      "chg_day": -0.003957,
      "stale": false,
@@ -59248,7 +59248,7 @@
       212.29,
       211.45
      ],
-     "weight": 0.040954
+     "weight": 0.103394
     },
     {
      "ticker": "IGLB",
@@ -59263,11 +59263,11 @@
       5.04,
       6.048
      ],
-     "shares": 133.43,
+     "shares": 423.71,
      "base_price": 258.12,
      "live_price": 254.96,
-     "mv_base": 34440.0,
-     "mv_live": 34018.37,
+     "mv_base": 109368.0,
+     "mv_live": 108029.08,
      "chg_since": -0.012242,
      "chg_day": -0.005422,
      "stale": false,
@@ -60037,7 +60037,7 @@
       256.35,
       254.96
      ],
-     "weight": 0.040627
+     "weight": 0.129792
     },
     {
      "ticker": "GOVT",
@@ -60052,11 +60052,11 @@
       0.6,
       0.6
      ],
-     "shares": 530.05,
+     "shares": 17.23,
      "base_price": 126.78,
      "live_price": 121.18,
-     "mv_base": 67200.0,
-     "mv_live": 64231.71,
+     "mv_base": 2184.0,
+     "mv_live": 2087.53,
      "chg_since": -0.044171,
      "chg_day": -0.00288,
      "stale": false,
@@ -60826,7 +60826,7 @@
       121.53,
       121.18
      ],
-     "weight": 0.076709
+     "weight": 0.002508
     },
     {
      "ticker": "SPTI",
@@ -60841,11 +60841,11 @@
       0.0,
       0.0
      ],
-     "shares": 804.21,
+     "shares": 861.51,
      "base_price": 83.56,
      "live_price": 84.02,
-     "mv_base": 67200.0,
-     "mv_live": 67569.94,
+     "mv_base": 71988.0,
+     "mv_live": 72384.3,
      "chg_since": 0.005505,
      "chg_day": -0.000832,
      "stale": false,
@@ -61615,7 +61615,7 @@
       84.09,
       84.02
      ],
-     "weight": 0.080696
+     "weight": 0.086967
     },
     {
      "ticker": "IGSB",
@@ -61630,11 +61630,11 @@
       0.0,
       0.0
      ],
-     "shares": 155.84,
+     "shares": 341.43,
      "base_price": 296.46,
      "live_price": 288.69,
-     "mv_base": 46200.0,
-     "mv_live": 44989.13,
+     "mv_base": 101220.0,
+     "mv_live": 98567.1,
      "chg_since": -0.026209,
      "chg_day": 3.5e-05,
      "stale": false,
@@ -62404,7 +62404,7 @@
       288.68,
       288.69
      ],
-     "weight": 0.053729
+     "weight": 0.118424
     },
     {
      "ticker": "AGZ",
@@ -62419,11 +62419,11 @@
       0.0,
       0.0
      ],
-     "shares": 366.33,
+     "shares": 748.05,
      "base_price": 114.65,
      "live_price": 113.78,
-     "mv_base": 42000.0,
-     "mv_live": 41681.29,
+     "mv_base": 85764.0,
+     "mv_live": 85113.2,
      "chg_since": -0.007588,
      "chg_day": 0.0,
      "stale": false,
@@ -63193,7 +63193,7 @@
       113.78,
       113.78
      ],
-     "weight": 0.049778
+     "weight": 0.10226
     },
     {
      "ticker": "CASH",
@@ -63208,11 +63208,11 @@
       0.0,
       0.0
      ],
-     "shares": 5796.0,
+     "shares": -84.0,
      "base_price": 1.0,
      "live_price": 1.0,
-     "mv_base": 5796.0,
-     "mv_live": 5796.0,
+     "mv_base": -84.0,
+     "mv_live": -84.0,
      "chg_since": 0.0,
      "chg_day": 0.0,
      "stale": false,
@@ -63982,7 +63982,7 @@
       1.0,
       1.0
      ],
-     "weight": 0.006922
+     "weight": -0.000101
     }
    ]
   }
