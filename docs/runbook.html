@@ -1,0 +1,53 @@
+<h2 id="overview">Overview</h2>
+<p>How to run, check and fix the Macro Agent Program day to day. Commands are run from the folder named in each section. In every agent folder, <em>python</em> means <em>.venv\Scripts\python</em>.</p>
+<ul><li><strong>Status page:</strong> <em>Start status page.bat</em> and <em>Stop status page.bat</em> in fund-status. The page lives at http://127.0.0.1:8080 and refreshes by itself every 10 seconds. If an agent fails or misses its run, a notification appears at the top right of the page. An amber one means the portfolio is outside an investment policy limit at the latest prices.</li><li><strong>Every run ends with one status:</strong> OK, NO NEW DATA, WARNING or FAILED. A FAILED run keeps the previous data, so the numbers are never silently replaced with bad ones.</li></ul>
+<h2 id="part-1-schedule">Part 1. Schedule</h2>
+<p>One Task Scheduler task, <strong>Demo Nightly Queue</strong>, starts every day at 6:00 PM and runs <em>fund-status/run_queue.py</em>. Each agent starts as soon as the one before it is done, most important first. A failed agent does not stop the queue, and one that takes over 10 minutes is stopped. The order is the order of the entries in <em>agents.live.json</em>; <em>queue.log</em> shows how long each run took.</p>
+<table><thead><tr><th>Order</th><th>Agent</th><th>Command</th></tr></thead><tbody>
+<tr><td>1</td><td>Treasury Yields</td><td>fund-treasury-agent: <em>run_agent.py</em></td></tr>
+<tr><td>2</td><td>Fed Policy and PCE</td><td>fund-macro-agents: <em>run_agent.py fed</em></td></tr>
+<tr><td>3</td><td>Credit Spreads</td><td>fund-macro-agents: <em>run_agent.py credit</em></td></tr>
+<tr><td>4</td><td>Inflation (CPI)</td><td>fund-macro-agents: <em>run_agent.py inflation</em></td></tr>
+<tr><td>5</td><td>Real GDP</td><td>fund-macro-agents: <em>run_agent.py gdp</em></td></tr>
+<tr><td>6</td><td>Jobs</td><td>fund-macro-agents: <em>run_agent.py jobs</em></td></tr>
+<tr><td>7</td><td>Consumer Sentiment</td><td>fund-macro-agents: <em>run_agent.py sentiment</em></td></tr>
+<tr><td>8</td><td>Earnings Calendar</td><td>fund-macro-agents: <em>run_earnings.py</em></td></tr>
+<tr><td>9</td><td>Demo Summary deck (Wednesdays)</td><td>fund-macro-agents: <em>run_summary.py --scheduled</em></td></tr>
+<tr><td>10</td><td>Portfolio deck (Wednesdays)</td><td>fund-macro-agents: <em>run_portfolio.py --scheduled</em></td></tr>
+</tbody></table>
+<p>The task runs only while the owner is logged on. To install or remove it, run <em>scripts\install_schedule.ps1</em> or <em>scripts\uninstall_schedule.ps1</em> in fund-status. Weekends and holidays give NO NEW DATA for Treasury yields; that is normal.</p>
+<h2 id="part-2-running-by-hand">Part 2. Running by hand</h2>
+<table><thead><tr><th>Goal</th><th>Folder</th><th>Command</th></tr></thead><tbody>
+<tr><td>Treasury update (deck too on Wednesday)</td><td>fund-treasury-agent</td><td><em>python run_agent.py</em></td></tr>
+<tr><td>Treasury deck now</td><td>fund-treasury-agent</td><td><em>python run_agent.py --report</em></td></tr>
+<tr><td>One macro agent, deck now</td><td>fund-macro-agents</td><td><em>python run_agent.py gdp --report</em></td></tr>
+<tr><td>All four macro agents</td><td>fund-macro-agents</td><td><em>python run_agent.py all</em></td></tr>
+<tr><td>Summary deck (run the agents first)</td><td>fund-macro-agents</td><td><em>python run_summary.py</em></td></tr>
+<tr><td>Portfolio deck</td><td>fund-macro-agents</td><td><em>python run_portfolio.py</em></td></tr>
+<tr><td>Refresh live portfolio prices</td><td>fund-macro-agents</td><td><em>python run_portfolio_live.py</em> (or Refresh prices on the page)</td></tr>
+<tr><td>Tests</td><td>each agent folder</td><td><em>python -m pytest -q</em></td></tr>
+</tbody></table>
+<p>The easier way for decks: Reports tab, pick the agent, <strong>Generate report now</strong>, click again to confirm. It runs the same command and logs the run.</p>
+<h2 id="part-3-troubleshooting">Part 3. Troubleshooting</h2>
+<table><thead><tr><th>You see</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Page does not open</td><td>Server not running, or port 8080 taken</td><td>Run <em>Start status page.bat</em>; read <em>fund-status/server.log</em></td></tr>
+<tr><td>A card is Overdue (no run in 26 hours)</td><td>Computer was off, logged out, or the task was removed</td><td>Check Task Scheduler for the task; run the agent by hand</td></tr>
+<tr><td>FAILED: missing key</td><td>FRED_API_KEY not set for this user</td><td>Set it (Onboarding Guide, Part 3), open a new terminal, run again</td></tr>
+<tr><td>FAILED: network or FRED down</td><td>No internet or FRED outage</td><td>Wait and run again; data was kept</td></tr>
+<tr><td>WARNING: release date passed</td><td>FRED has not posted the release yet</td><td>Usually resolves the next day; note it in the review</td></tr>
+<tr><td>WARNING: unusual move (z &gt; 3)</td><td>A real but large move, or a data error</td><td>Compare with the FRED series page before using it</td></tr>
+<tr><td>Missed Wednesday on the Reports tab</td><td>No run that Wednesday</td><td>Generate the report from the Reports tab</td></tr>
+<tr><td>PDF button is slow or fails</td><td>PowerPoint exports the PDF the first time (about 10 seconds)</td><td>Wait; if it fails, use the PowerPoint button and save as PDF</td></tr>
+<tr><td>Portfolio prices marked *</td><td>Yahoo Finance did not return that ticker</td><td>The last good price is kept; press Refresh prices later</td></tr>
+<tr><td>Portfolio tab: "last price refresh failed"</td><td>No internet, or the workbook in data/portfolio is missing or changed layout</td><td>Read the message; run <em>run_portfolio_live.py</em> by hand to see the full error</td></tr>
+<tr><td>Changes to server.py or agents.live.json do not show</td><td>The server reads them only at start</td><td>Stop, then start the status page (index.html changes show on refresh)</td></tr>
+</tbody></table>
+<h2 id="part-4-routine-changes">Part 4. Routine changes</h2>
+<ul><li><strong>New equity workbook:</strong> copy the .xlsx into <em>fund-macro-agents/data/portfolio/</em>. The newest file is used. Press Refresh prices.</li><li><strong>Change a run time:</strong> run <em>scripts\install_schedule.ps1 -At 07:30</em> in fund-status. It moves the whole queue.</li><li><strong>Add an agent to the page:</strong> add an entry to <em>agents.live.json</em> with its output folder and run command; the agent must write the same <em>status.json</em> fields. Restart the page.</li><li><strong>Update a design document:</strong> replace <em>docs/&lt;key&gt;.html</em> and its PDF, update <em>docs/docs.json</em>.</li><li><strong>Back up:</strong> commit and push each folder to its private GitHub repository. Never commit <em>.env</em> or the equity workbook (both are git-ignored).</li></ul>
+<h2 id="part-5-rules">Part 5. Rules that keep it safe</h2>
+<ul><li>No GitHub Actions or cloud schedules: everything runs on the owner's computer.</li><li>The status page listens only on this computer (127.0.0.1) and refuses run requests from other sites.</li><li>The agents only read public data (FRED, Yahoo Finance prices by ticker). They have no access to trading or fund accounts.</li><li>Values missing at the source are left blank and labelled, never estimated.</li></ul>
+<h2 id="part-6-change-log">Part 6. Change log</h2>
+<table><thead><tr><th>Date</th><th>Change</th><th>Why</th></tr></thead><tbody>
+<tr><td>December 15, 2026</td><td><strong>Agents now run in a queue instead of 5 minutes apart.</strong> Before: ten scheduled tasks, from 6:00 to 6:50 PM. Now: one task, Demo Nightly Queue, at 6:00 PM. Each agent starts when the one before it is done, in this order: Treasury Yields, Fed Policy, Credit Spreads, Inflation, Real GDP, Jobs, Consumer Sentiment, Earnings Calendar; on Wednesdays, the Summary deck and then the Portfolio deck.</td><td>No waiting between agents: the first full run of all eight took 1 minute 56 seconds. After the computer wakes from sleep, the agents also run in order instead of all starting at once.</td></tr>
+<tr><td>December 15, 2026</td><td>Status signals on the status page move continuously, without a pause at the end of each loop.</td><td>The pauses looked like the page had stopped.</td></tr>
+</tbody></table>

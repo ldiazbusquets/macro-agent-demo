@@ -1,0 +1,16 @@
+<h2 id="overview">Overview</h2>
+<p>The Credit Spreads agent tracks how much extra yield corporate bonds pay over Treasuries. The spread is the market's price for credit risk: it widens when investors worry about companies repaying their debt.</p>
+<ul><li><strong>Command:</strong> <em>python run_agent.py credit</em> in fund-macro-agents, or Generate on the Reports tab (Credit Spreads).</li><li><strong>Schedule:</strong> daily, in the nightly queue that starts at 6:00 PM (Task Scheduler: Demo Nightly Queue). The report is built every Wednesday only, because new data arrives every business day.</li></ul>
+<h2 id="part-1-data">Part 1. Data</h2>
+<table><thead><tr><th>Measure</th><th>FRED series</th><th>Covers</th></tr></thead><tbody>
+<tr><td>Investment grade</td><td>BAMLC0A0CM</td><td>ICE BofA US Corporate Index, option-adjusted spread</td></tr>
+<tr><td>BBB rated</td><td>BAMLC0A4CBBB</td><td>The lowest investment grade rating</td></tr>
+<tr><td>High yield</td><td>BAMLH0A0HYM2</td><td>ICE BofA US High Yield Index, option-adjusted spread</td></tr>
+</tbody></table>
+<p>Source: ICE Data Indices via FRED, in % over Treasuries, one value per business day. FRED usually posts a day's value the next business day.</p>
+<h2 id="part-2-calculations">Part 2. Calculations and checks</h2>
+<ul><li><strong>1-week change</strong> = the latest spread minus the last value at least 7 days earlier. Example: high yield on December 14, 2026 is 3.85% against 3.63% on December 7, or +22 basis points (1 basis point = 0.01%).</li><li><strong>1-year change</strong> = the latest spread minus the last value on or before the same date a year earlier.</li><li>Holidays have no value and are skipped. A day that only some of the three series have is left out until all three are posted.</li><li>The run fails and keeps the old data if a value is out of range. An unusually large weekly move or data more than 7 days old gives a WARNING.</li></ul>
+<h2 id="part-3-known-limits">Part 3. Known limits</h2>
+<ul><li><strong>FRED serves only about the last 3 years</strong> of these series. The agent keeps every day it has stored, so its history grows from December 2023.</li><li><strong>These are index averages.</strong> They do not describe any bond the fund holds.</li></ul>
+<h2 id="part-4-outputs">Part 4. Outputs and review</h2>
+<ul><li><strong>Files:</strong> <em>output/credit/Demo_Credit_Spreads.xlsx</em>, <em>output/credit/reports/DIF_Credit_Spreads_Update_&lt;date&gt;.pptx</em>, <em>status.json</em> and <em>run_log.csv</em>.</li><li><strong>Summary deck:</strong> the Credit and Fed Policy slide.</li><li><strong>Student review:</strong> match the latest spreads to the three FRED pages, redo one weekly change by hand, and explain every warning.</li><li><strong>Code:</strong> the <em>credit</em> entry in <em>macro/config.py</em>. Tests: <em>tests/test_agents.py</em>.</li></ul>

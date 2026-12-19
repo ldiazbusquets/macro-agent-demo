@@ -1,0 +1,475 @@
+{
+ "exported": "2026-12-09",
+ "note": "Each agent's design document is shown as text from docs/<key>.html and as a PDF. After changing a design document, export it again as HTML and PDF and replace the files here. Guides marked \"built_here\" are written as HTML here; after editing one, run: python docs/make_pdf.py <key>.",
+ "agents": [
+  {
+   "key": "onboarding",
+   "name": "Onboarding Guide",
+   "category": "start",
+   "kind": "Handoff Guide",
+   "title": "Onboarding and Handoff Guide",
+   "summary": "What the Macro Agent Program is, what runs on its own, what a student does each week, how to set it up on a new computer, and the handoff checklist.",
+   "facts": [
+    [
+     "For",
+     "The student taking over the program"
+    ],
+    [
+     "Covers",
+     "Folders, weekly routine, setup in 9 steps, handoff checklist, known limits"
+    ],
+    [
+     "Time to set up",
+     "About 30 minutes"
+    ],
+    [
+     "Read next",
+     "Operations Runbook"
+    ]
+   ],
+   "open": [
+    "Who keeps access to the private GitHub repositories after the authors leave? (the faculty advisor to confirm with the fund.)",
+    "Should the program move to a shared lab computer so it does not depend on one student being logged on?"
+   ],
+   "html": "onboarding.html",
+   "pdf": "Demo_Onboarding_and_Handoff_Guide.pdf",
+   "built_here": true,
+   "pages": 3,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "runbook",
+   "name": "Operations Runbook",
+   "category": "start",
+   "kind": "Operations Guide",
+   "title": "Operations Runbook",
+   "summary": "The schedule, every command, a troubleshooting table, routine changes, and the rules that keep the program safe.",
+   "facts": [
+    [
+     "Schedule",
+     "One queue daily from 6:00 PM: eight agents one after another, then two report decks on Wednesdays"
+    ],
+    [
+     "Status page",
+     "http://127.0.0.1:8080 (Start/Stop .bat files)"
+    ],
+    [
+     "Statuses",
+     "OK, NO NEW DATA, WARNING, FAILED (data kept)"
+    ],
+    [
+     "Logs",
+     "Each agent's logs/ folder and run_log.csv; status page server.log"
+    ]
+   ],
+   "open": [],
+   "html": "runbook.html",
+   "pdf": "Demo_Operations_Runbook.pdf",
+   "built_here": true,
+   "pages": 3,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "statuspage",
+   "name": "Status Page",
+   "category": "start",
+   "kind": "System Design Document",
+   "title": "Status Page Design",
+   "summary": "How the local status page works: its tabs, endpoints, config file, safety rules and display rules.",
+   "facts": [
+    [
+     "Built with",
+     "Python standard library server + one HTML file"
+    ],
+    [
+     "Reachable",
+     "Only from this computer (127.0.0.1:8080)"
+    ],
+    [
+     "Config",
+     "agents.live.json"
+    ],
+    [
+     "Restart needed",
+     "After server.py or config changes; not for index.html"
+    ]
+   ],
+   "open": [],
+   "html": "statuspage.html",
+   "pdf": "Demo_Status_Page_Design.pdf",
+   "built_here": true,
+   "pages": 3,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "treasury",
+   "name": "Treasury Yields",
+   "summary": "Pulls 8 Treasury yield series from FRED every evening, cleans them, calculates week-over-week changes in basis points, and builds the Wednesday report deck.",
+   "facts": [
+    [
+     "Data",
+     "Federal Reserve Board H.15 via FRED (daily)"
+    ],
+    [
+     "Runs",
+     "Daily, 6:00 PM; weekly deck Wednesdays"
+    ],
+    [
+     "Built from",
+     "the fund's own starter files: Treasury_Yield_Demo_Steps.docx and Demo_Treasury_Yields_Demo.xlsx"
+    ]
+   ],
+   "open": [],
+   "pdf": "Demo_Treasury_Yield_Agent_Design.pdf",
+   "pages": 9,
+   "title": "Treasury Yield Agent",
+   "html": "treasury.html",
+   "diagram": {
+    "title": "The agent does the routine pull; students check and interpret",
+    "subtitle": "One run of the Treasury yield update",
+    "steps": [
+     "Task Scheduler starts the run daily, 6 PM",
+     "Pull the 8 Treasury series from the FRED API",
+     "Check values, drop holidays, find new dates",
+     "Calculate BP and % changes and 3 spreads",
+     "Save CSV, workbook, chart, log; print status",
+     "Check results vs FRED; redo one BP change",
+     "Interpret the curve for the fund discussion"
+    ]
+   },
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "fed",
+   "name": "Fed Policy and PCE",
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "title": "Fed Policy Agent",
+   "summary": "Shows the Fed's current target range next to PCE inflation, and builds a report when either changes.",
+   "facts": [
+    [
+     "Data",
+     "Federal Reserve and BEA via FRED: DFEDTARL, DFEDTARU, PCEPI, PCEPILFE, FEDFUNDS"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report on each PCE release, rate change and every Wednesday"
+    ],
+    [
+     "Known limit",
+     "No market expectations of future rate moves"
+    ]
+   ],
+   "open": [
+    "Should the weekly commentary lead with PCE or CPI?"
+   ],
+   "html": "fed.html",
+   "pdf": "Demo_Fed_Policy_Agent_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "credit",
+   "name": "Credit Spreads",
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "title": "Credit Spreads Agent",
+   "summary": "Tracks investment grade, BBB and high yield corporate bond spreads every business day, with weekly and yearly changes.",
+   "facts": [
+    [
+     "Data",
+     "ICE BofA indices via FRED: BAMLC0A0CM, BAMLC0A4CBBB, BAMLH0A0HYM2, business days"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report every Wednesday"
+    ],
+    [
+     "Known limit",
+     "FRED serves only about the last 3 years"
+    ]
+   ],
+   "open": [
+    "Does the fixed income team want other ratings, such as AAA or CCC?"
+   ],
+   "html": "credit.html",
+   "pdf": "Demo_Credit_Spreads_Agent_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "inflation",
+   "name": "Inflation (CPI)",
+   "summary": "Pulls headline and core CPI, calculates month-over-month and year-over-year changes, and builds a report on each new release plus every Wednesday.",
+   "facts": [
+    [
+     "Data",
+     "BLS via FRED: CPIAUCSL (headline), CPILFESL (core), monthly"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report on each release and every Wednesday"
+    ],
+    [
+     "Known gap",
+     "October 2025 CPI was never published (shutdown); left blank, never estimated"
+    ]
+   ],
+   "open": [
+    "CPI or PCE for the inflation agent?"
+   ],
+   "pdf": "Demo_Inflation_CPI_Agent_Design.pdf",
+   "pages": 9,
+   "title": "Inflation (CPI) Agent",
+   "html": "inflation.html",
+   "diagram": {
+    "title": "The agent does the routine pull; students check and interpret",
+    "subtitle": "One run of the inflation (CPI) update",
+    "steps": [
+     "Task Scheduler starts the run daily, 6 PM",
+     "Pull headline and core CPI from FRED",
+     "Check values and gaps, find a new month",
+     "Calculate y/y and m/m % changes",
+     "Save files and status; build the deck if due",
+     "Check vs FRED; redo one change by hand",
+     "Interpret inflation for the fund discussion"
+    ]
+   },
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "gdp",
+   "name": "Real GDP",
+   "summary": "Pulls BEA's real GDP growth rate and the level of real GDP, recalculates the annualized rate as a cross-check, and builds a report on each new estimate plus every Wednesday.",
+   "facts": [
+    [
+     "Data",
+     "BEA via FRED: A191RL1Q225SBEA (growth, SAAR), GDPC1 (level), quarterly"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report on each release and every Wednesday"
+    ],
+    [
+     "Check",
+     "Agent's annualized rate must match BEA's within 0.15 pp"
+    ]
+   ],
+   "open": [
+    "Which GDP number does the committee quote?",
+    "Report every BEA estimate of a quarter, or only the first?"
+   ],
+   "pdf": "Demo_Real_GDP_Agent_Design.pdf",
+   "pages": 9,
+   "title": "Real GDP Agent",
+   "html": "gdp.html",
+   "diagram": {
+    "title": "The agent does the routine pull; students check and interpret",
+    "subtitle": "One run of the real GDP update",
+    "steps": [
+     "Task Scheduler starts the run daily, 6 PM",
+     "Pull BEA growth and the GDP level from FRED",
+     "Check values, find a new quarter or revision",
+     "Calculate growth; cross-check BEA's rate",
+     "Save files and status; build the deck if due",
+     "Check vs FRED; redo the growth by hand",
+     "Interpret growth for the fund discussion"
+    ]
+   },
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "jobs",
+   "name": "Jobs",
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "title": "Jobs Agent",
+   "summary": "Pulls the unemployment rate, payroll jobs and hourly earnings from FRED, calculates the changes, and builds a report on each new release and every Wednesday.",
+   "facts": [
+    [
+     "Data",
+     "Bureau of Labor Statistics via FRED: UNRATE, PAYEMS, CES0500000003, monthly"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report on each release and every Wednesday"
+    ],
+    [
+     "Known gap",
+     "No October 2025 unemployment rate (government shutdown); left blank"
+    ]
+   ],
+   "open": [
+    "Does the fund want other job measures, such as job openings or weekly jobless claims?"
+   ],
+   "html": "jobs.html",
+   "pdf": "Demo_Jobs_Agent_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "sentiment",
+   "name": "Consumer Sentiment",
+   "summary": "Pulls the University of Michigan consumer sentiment index, calculates monthly and yearly changes, and builds a report on each new value plus every Wednesday.",
+   "facts": [
+    [
+     "Data",
+     "University of Michigan via FRED: UMCSENT, monthly"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report on each release and every Wednesday"
+    ],
+    [
+     "Timing",
+     "FRED posts the index about a month after Michigan releases it"
+    ]
+   ],
+   "open": [
+    "Is FRED's one-month delay acceptable?"
+   ],
+   "pdf": "Demo_Consumer_Sentiment_Agent_Design.pdf",
+   "pages": 8,
+   "title": "Consumer Sentiment Agent",
+   "html": "sentiment.html",
+   "diagram": {
+    "title": "The agent does the routine pull; students check and interpret",
+    "subtitle": "One run of the consumer sentiment update",
+    "steps": [
+     "Task Scheduler starts the run daily, 6 PM",
+     "Pull the Michigan sentiment index from FRED",
+     "Check values, find a new month or revision",
+     "Calculate the monthly and yearly change",
+     "Save files and status; build the deck if due",
+     "Check vs FRED; redo one change by hand",
+     "Interpret sentiment for the fund discussion"
+    ]
+   },
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "earnings",
+   "name": "Earnings Calendar",
+   "category": "agents",
+   "kind": "Agent Design Document",
+   "title": "Earnings Calendar Agent",
+   "summary": "Lists when the stocks the fund holds are expected to report in the next 60 days, and how much of the portfolio reports each week.",
+   "facts": [
+    [
+     "Data",
+     "Nasdaq's public earnings calendar; holdings from the fund's equity workbook"
+    ],
+    [
+     "Runs",
+     "Daily queue, 6:00 PM; report every Wednesday"
+    ],
+    [
+     "Known limit",
+     "Expected dates; companies can change them"
+    ]
+   ],
+   "open": [
+    "Is the fund comfortable with Nasdaq's public calendar, or should dates come from Bloomberg?"
+   ],
+   "html": "earnings.html",
+   "pdf": "Demo_Earnings_Calendar_Agent_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "summary",
+   "name": "Demo Summary",
+   "category": "reports",
+   "kind": "Report Design Document",
+   "title": "Demo Summary Deck",
+   "summary": "One deck covering the data agents, built from their stored data with charts and heat maps for quick reading.",
+   "facts": [
+    [
+     "Command",
+     "python run_summary.py (fund-macro-agents)"
+    ],
+    [
+     "Data",
+     "The agents' own stored data; never calls FRED"
+    ],
+    [
+     "Slides",
+     "13"
+    ],
+    [
+     "Schedule",
+     "Wednesdays, after the agents; or Generate on the Reports tab"
+    ]
+   ],
+   "open": [
+    "Is Wednesday evening the right time for the summary, or does the committee need it earlier?"
+   ],
+   "html": "summary.html",
+   "pdf": "Demo_Summary_Deck_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  },
+  {
+   "key": "portfolio",
+   "name": "Portfolio",
+   "category": "reports",
+   "kind": "Report Design Document",
+   "title": "Portfolio: Live Tab and Deck",
+   "summary": "The live Portfolio tab and the 24-slide Portfolio deck: how holdings are re-priced, the IPS checks, benchmarks, and the fixed income demo.",
+   "facts": [
+    [
+     "Input",
+     "Demo equity workbook workbook (data/portfolio/)"
+    ],
+    [
+     "Prices",
+     "Yahoo Finance, delayed; share counts as of Dec 1"
+    ],
+    [
+     "Benchmarks",
+     "SPDR sector ETFs, SPY; AGG for fixed income"
+    ],
+    [
+     "Fixed income",
+     "DEMO until Demo shares holdings"
+    ]
+   ],
+   "open": [
+    "Can Demo export the fixed income holdings (ticker, shares) and monthly market values?",
+    "How often will a new equity workbook be provided after trades?"
+   ],
+   "html": "portfolio.html",
+   "pdf": "Demo_Portfolio_Design.pdf",
+   "built_here": true,
+   "pages": 2,
+   "exported": "2026-12-18"
+  }
+ ],
+ "categories": [
+  {
+   "key": "start",
+   "name": "Start here"
+  },
+  {
+   "key": "agents",
+   "name": "Agents"
+  },
+  {
+   "key": "reports",
+   "name": "Reports & Portfolio"
+  }
+ ]
+}

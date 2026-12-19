@@ -1,0 +1,17 @@
+<h2 id="overview">Overview</h2>
+<p>The Fed Policy agent shows the Federal Reserve's current target range for interest rates next to PCE inflation, the measure the Fed's 2% goal is set on.</p>
+<ul><li><strong>Command:</strong> <em>python run_agent.py fed</em> in fund-macro-agents, or Generate on the Reports tab (Fed Policy and PCE).</li><li><strong>Schedule:</strong> daily, in the nightly queue that starts at 6:00 PM (Task Scheduler: Demo Nightly Queue). A report is built on each PCE release, on the day a change in the target range reaches FRED, and every Wednesday.</li></ul>
+<h2 id="part-1-data">Part 1. Data</h2>
+<table><thead><tr><th>Measure</th><th>FRED series</th><th>Shown as</th></tr></thead><tbody>
+<tr><td>Fed target range</td><td>DFEDTARL, DFEDTARU (daily)</td><td>The range now, the date it took effect, and the range before it</td></tr>
+<tr><td>PCE inflation</td><td>PCEPI (monthly)</td><td>y/y % and m/m %</td></tr>
+<tr><td>Core PCE (without food and energy)</td><td>PCEPILFE (monthly)</td><td>y/y % and m/m %</td></tr>
+<tr><td>Fed funds rate, monthly average</td><td>FEDFUNDS (monthly)</td><td>The rate, and its change from a year ago</td></tr>
+</tbody></table>
+<p>Sources: Federal Reserve Board and U.S. Bureau of Economic Analysis, via FRED.</p>
+<h2 id="part-2-calculations">Part 2. Calculations and checks</h2>
+<ul><li><strong>Inflation</strong> = (new / year ago − 1) × 100 for y/y, and the same against the prior month for m/m.</li><li><strong>Rate change:</strong> each run compares the target range's effective date with the last run's. A new date builds a report that day. Example: 4.00% to 4.25% since December 10, 2026, up from 3.75% to 4.00%.</li><li>The run fails and keeps the old data if a value is out of range. If only the target range cannot be read, the run gives a WARNING and leaves it out.</li></ul>
+<h2 id="part-3-known-limits">Part 3. Known limits</h2>
+<ul><li><strong>The monthly average lags the target range.</strong> After a change, the average for that month mixes the old and new rates. Use the target range for where rates are now.</li><li><strong>PCE comes out after CPI</strong> and covers different spending with different weights, so the two rates differ. This agent does not replace the Inflation agent.</li><li><strong>No forecasts:</strong> the agent does not show what markets expect the Fed to do next.</li></ul>
+<h2 id="part-4-outputs">Part 4. Outputs and review</h2>
+<ul><li><strong>Files:</strong> <em>output/fed/Demo_Fed_Policy.xlsx</em>, <em>output/fed/reports/DIF_Fed_Policy_Update_&lt;date&gt;.pptx</em>, <em>status.json</em> and <em>run_log.csv</em>.</li><li><strong>Summary deck:</strong> the Credit and Fed Policy slide.</li><li><strong>Student review:</strong> match the target range to the latest FOMC statement on federalreserve.gov, match PCE to FRED, redo one y/y % by hand, and explain every warning.</li><li><strong>Code:</strong> the <em>fed</em> entry in <em>macro/config.py</em> and <em>target_range</em> in <em>macro/runner.py</em>. Tests: <em>tests/test_agents.py</em>.</li></ul>

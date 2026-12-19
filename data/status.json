@@ -1,0 +1,963 @@
+{
+ "title": "Macro Agent Program: Agent Status",
+ "checked": "2026-12-17T02:10:00Z",
+ "agents": [
+  {
+   "key": "treasury",
+   "name": "Treasury Yields",
+   "runs": [
+    {
+     "time": "2026-12-01 18:00:00",
+     "status": "OK",
+     "latest": "2026-11-30",
+     "message": "Treasury yields updated | latest 2026-11-30 | +65 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.34%"
+    },
+    {
+     "time": "2026-12-02 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-01",
+     "message": "Treasury yields updated | latest 2026-12-01 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.32% | weekly report: DIF_Treasury_Weekly_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-02",
+     "message": "Treasury yields updated | latest 2026-12-02 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.32%"
+    },
+    {
+     "time": "2026-12-04 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-03",
+     "message": "Treasury yields updated | latest 2026-12-03 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36%"
+    },
+    {
+     "time": "2026-12-07 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-04",
+     "message": "Treasury yields updated | latest 2026-12-04 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.35%"
+    },
+    {
+     "time": "2026-12-08 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-07",
+     "message": "Treasury yields updated | latest 2026-12-07 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36%"
+    },
+    {
+     "time": "2026-12-09 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-08",
+     "message": "Treasury yields updated | latest 2026-12-08 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36% | weekly report: DIF_Treasury_Weekly_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-09",
+     "message": "Treasury yields updated | latest 2026-12-09 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.35%"
+    },
+    {
+     "time": "2026-12-11 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-10",
+     "message": "Treasury yields updated | latest 2026-12-10 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36%"
+    },
+    {
+     "time": "2026-12-14 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-11",
+     "message": "Treasury yields updated | latest 2026-12-11 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37%"
+    },
+    {
+     "time": "2026-12-15 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-14",
+     "message": "Treasury yields updated | latest 2026-12-14 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.36%"
+    },
+    {
+     "time": "2026-12-16 18:00:00",
+     "status": "OK",
+     "latest": "2026-12-15",
+     "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: DIF_Treasury_Weekly_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Treasury Yields",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:00:00Z",
+   "status": "OK",
+   "message": "Treasury yields updated | latest 2026-12-15 | +1 dates, 0 revised, 0 holidays removed | 3M (RFR) = 3.37% | weekly report: DIF_Treasury_Weekly_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "Federal Reserve Board H.15 via FRED",
+   "latest_period": "2026-12-15",
+   "latest_period_label": "2026-12-15",
+   "headline": [
+    {
+     "measure": "3-Month T-bill (risk-free rate)",
+     "value": "3.37%"
+    },
+    {
+     "measure": "2-Year Treasury",
+     "value": "3.08%"
+    },
+    {
+     "measure": "10-Year Treasury",
+     "value": "3.61%"
+    },
+    {
+     "measure": "10Y-3M spread",
+     "value": "+24 bp"
+    }
+   ],
+   "release_received": null,
+   "next_release": "next business day",
+   "last_report": "DIF_Treasury_Weekly_Update_2026-12-16.pptx",
+   "age_hours": 3.1666666666666665,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "fed",
+   "name": "Fed Policy and PCE",
+   "runs": [
+    {
+     "time": "2026-12-01 18:02:17",
+     "status": "OK",
+     "latest": "2026-10-01",
+     "message": "Fed Policy and PCE first run (baseline) | latest October 2026 | +142 periods, 0 revised | Fed target range since Nov 19, 2026 3.25% to 3.50%; PCE inflation, y/y % 2.9%"
+    },
+    {
+     "time": "2026-12-02 18:02:17",
+     "status": "OK",
+     "latest": "2026-10-01",
+     "message": "Fed Policy and PCE data updated | latest October 2026 | +1 periods, 0 revised | Fed target range since Nov 19, 2026 3.25% to 3.50%; PCE inflation, y/y % 2.9% | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-04 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-07 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-08 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-09 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-11 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-14 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-15 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-16 18:02:17",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Fed Policy and PCE",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:02:17Z",
+   "status": "NO NEW DATA",
+   "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Fed_Policy_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "U.S. Bureau of Economic Analysis and Federal Reserve via FRED",
+   "latest_period": "2026-10-01",
+   "latest_period_label": "October 2026",
+   "headline": [
+    {
+     "measure": "Fed target range since Nov 19, 2026",
+     "value": "3.25% to 3.50%"
+    },
+    {
+     "measure": "PCE inflation, y/y %",
+     "value": "2.9%"
+    },
+    {
+     "measure": "PCE inflation, m/m %",
+     "value": "0.1%"
+    },
+    {
+     "measure": "Core PCE, y/y %",
+     "value": "1.4%"
+    },
+    {
+     "measure": "Core PCE, m/m %",
+     "value": "0.1%"
+    },
+    {
+     "measure": "Fed funds rate (monthly avg)",
+     "value": "3.58%"
+    },
+    {
+     "measure": "Fed funds rate (monthly avg), change vs year ago",
+     "value": "-1.25"
+    }
+   ],
+   "release_received": null,
+   "next_release": "2026-12-28",
+   "last_report": "DIF_Fed_Policy_Update_2026-12-16.pptx",
+   "age_hours": 3.1286111111111112,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "credit",
+   "name": "Credit Spreads",
+   "runs": [
+    {
+     "time": "2026-12-01 18:04:34",
+     "status": "OK",
+     "latest": "2026-11-30",
+     "message": "Credit Spreads first run (baseline) | latest Nov 30, 2026 | +3108 periods, 0 revised | Investment grade 0.76%; Investment grade, change vs year ago +3 bp"
+    },
+    {
+     "time": "2026-12-02 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-01",
+     "message": "Credit Spreads data updated | latest Dec 1, 2026 | +1 periods, 0 revised | Investment grade 0.77%; Investment grade, change vs year ago +4 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-02",
+     "message": "Credit Spreads data updated | latest Dec 2, 2026 | +1 periods, 0 revised | Investment grade 0.79%; Investment grade, change vs year ago +5 bp"
+    },
+    {
+     "time": "2026-12-04 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-03",
+     "message": "Credit Spreads data updated | latest Dec 3, 2026 | +1 periods, 0 revised | Investment grade 0.79%; Investment grade, change vs year ago +3 bp"
+    },
+    {
+     "time": "2026-12-07 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-04",
+     "message": "Credit Spreads data updated | latest Dec 4, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago 0 bp"
+    },
+    {
+     "time": "2026-12-08 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-07",
+     "message": "Credit Spreads data updated | latest Dec 7, 2026 | +1 periods, 0 revised | Investment grade 0.83%; Investment grade, change vs year ago +4 bp"
+    },
+    {
+     "time": "2026-12-09 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-08",
+     "message": "Credit Spreads data updated | latest Dec 8, 2026 | +1 periods, 0 revised | Investment grade 0.82%; Investment grade, change vs year ago +4 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:04:34",
+     "status": "FAILED",
+     "latest": "",
+     "message": "BAMLC0A0CM: request failed after 3 retries (HTTP 503) - last valid data kept, no outputs changed"
+    },
+    {
+     "time": "2026-12-11 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-10",
+     "message": "Credit Spreads data updated | latest Dec 10, 2026 | +2 periods, 0 revised | Investment grade 0.80%; Investment grade, change vs year ago +1 bp"
+    },
+    {
+     "time": "2026-12-14 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-11",
+     "message": "Credit Spreads data updated | latest Dec 11, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp"
+    },
+    {
+     "time": "2026-12-15 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-14",
+     "message": "Credit Spreads data updated | latest Dec 14, 2026 | +1 periods, 0 revised | Investment grade 0.77%; Investment grade, change vs year ago -2 bp"
+    },
+    {
+     "time": "2026-12-16 18:04:34",
+     "status": "OK",
+     "latest": "2026-12-15",
+     "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Credit Spreads",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:04:34Z",
+   "status": "OK",
+   "message": "Credit Spreads data updated | latest Dec 15, 2026 | +1 periods, 0 revised | Investment grade 0.78%; Investment grade, change vs year ago -1 bp | weekly report: DIF_Credit_Spreads_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "ICE Data Indices via FRED",
+   "latest_period": "2026-12-15",
+   "latest_period_label": "Dec 15, 2026",
+   "headline": [
+    {
+     "measure": "Investment grade",
+     "value": "0.78%"
+    },
+    {
+     "measure": "Investment grade, change vs year ago",
+     "value": "-1 bp"
+    },
+    {
+     "measure": "BBB rated",
+     "value": "0.98%"
+    },
+    {
+     "measure": "BBB rated, change vs year ago",
+     "value": "-6 bp"
+    },
+    {
+     "measure": "High yield",
+     "value": "1.38%"
+    },
+    {
+     "measure": "High yield, change vs year ago",
+     "value": "-23 bp"
+    }
+   ],
+   "release_received": null,
+   "next_release": "next business day",
+   "last_report": "DIF_Credit_Spreads_Update_2026-12-16.pptx",
+   "age_hours": 3.0905555555555555,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "inflation",
+   "name": "Inflation (CPI)",
+   "runs": [
+    {
+     "time": "2026-12-01 18:06:51",
+     "status": "OK",
+     "latest": "2026-10-01",
+     "message": "Inflation (CPI) first run (baseline) | latest October 2026 | +141 periods, 0 revised | Headline CPI, y/y % n/a; Headline CPI, m/m % 0.2%"
+    },
+    {
+     "time": "2026-12-02 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Inflation_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-04 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-07 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-08 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-09 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Inflation_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-11 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-14 18:06:51",
+     "status": "OK",
+     "latest": "2026-11-01",
+     "message": "Inflation (CPI) NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Headline CPI, y/y % 2.6%; Headline CPI, m/m % 0.4% | new-release report: DIF_Inflation_Update_2026-12-14.pptx"
+    },
+    {
+     "time": "2026-12-15 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-16 18:06:51",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Inflation_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Inflation (CPI)",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:06:51Z",
+   "status": "NO NEW DATA",
+   "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Inflation_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "U.S. Bureau of Labor Statistics via FRED",
+   "latest_period": "2026-11-01",
+   "latest_period_label": "November 2026",
+   "headline": [
+    {
+     "measure": "Headline CPI, y/y %",
+     "value": "2.6%"
+    },
+    {
+     "measure": "Headline CPI, m/m %",
+     "value": "0.4%"
+    },
+    {
+     "measure": "Core CPI, y/y %",
+     "value": "4.0%"
+    },
+    {
+     "measure": "Core CPI, m/m %",
+     "value": "0.4%"
+    }
+   ],
+   "release_received": "2026-12-14",
+   "next_release": "2027-01-13",
+   "last_report": "DIF_Inflation_Update_2026-12-16.pptx",
+   "age_hours": 3.0525,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "gdp",
+   "name": "Real GDP",
+   "runs": [
+    {
+     "time": "2026-12-01 18:08:08",
+     "status": "OK",
+     "latest": "2026-07-01",
+     "message": "Real GDP first run (baseline) | latest 2026 Q3 | +47 periods, 0 revised | GDP growth (SAAR) 0.5%; Real GDP, y/y % 2.9%"
+    },
+    {
+     "time": "2026-12-02 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-04 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-07 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-08 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-09 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-11 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-14 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-15 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged"
+    },
+    {
+     "time": "2026-12-16 18:08:08",
+     "status": "NO NEW DATA",
+     "latest": "2026-07-01",
+     "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Real GDP",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:08:08Z",
+   "status": "NO NEW DATA",
+   "message": "no new data - latest stays 2026 Q3; outputs unchanged | weekly report (no new release): DIF_GDP_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "U.S. Bureau of Economic Analysis via FRED",
+   "latest_period": "2026-07-01",
+   "latest_period_label": "2026 Q3",
+   "headline": [
+    {
+     "measure": "GDP growth (SAAR)",
+     "value": "0.5%"
+    },
+    {
+     "measure": "Real GDP, y/y %",
+     "value": "2.9%"
+    },
+    {
+     "measure": "Real GDP, q/q annualized % (agent calc)",
+     "value": "0.5%"
+    }
+   ],
+   "release_received": null,
+   "next_release": "2027-01-24",
+   "last_report": "DIF_GDP_Update_2026-12-16.pptx",
+   "age_hours": 3.031111111111111,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "jobs",
+   "name": "Jobs",
+   "runs": [
+    {
+     "time": "2026-12-01 18:10:25",
+     "status": "OK",
+     "latest": "2026-10-01",
+     "message": "Jobs first run (baseline) | latest October 2026 | +142 periods, 0 revised | Unemployment rate 3.9%; Unemployment rate, change vs year ago -0.6"
+    },
+    {
+     "time": "2026-12-02 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-04 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-10-01",
+     "message": "no new data - latest stays October 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-07 18:10:25",
+     "status": "OK",
+     "latest": "2026-11-01",
+     "message": "Jobs NEW RELEASE | latest November 2026 | +1 periods, 0 revised | Unemployment rate 3.9%; Unemployment rate, change vs year ago -0.5 | new-release report: DIF_Jobs_Update_2026-12-07.pptx"
+    },
+    {
+     "time": "2026-12-08 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-09 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | new-release report: DIF_Jobs_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-11 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-14 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-15 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-16 18:10:25",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Jobs",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:10:25Z",
+   "status": "NO NEW DATA",
+   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Jobs_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "U.S. Bureau of Labor Statistics via FRED",
+   "latest_period": "2026-11-01",
+   "latest_period_label": "November 2026",
+   "headline": [
+    {
+     "measure": "Unemployment rate",
+     "value": "3.9%"
+    },
+    {
+     "measure": "Unemployment rate, change vs year ago",
+     "value": "-0.5"
+    },
+    {
+     "measure": "Payrolls (thousands), m/m change",
+     "value": "-15"
+    },
+    {
+     "measure": "Hourly earnings, y/y %",
+     "value": "3.7%"
+    },
+    {
+     "measure": "Hourly earnings, m/m %",
+     "value": "0.4%"
+    }
+   ],
+   "release_received": "2026-12-07",
+   "next_release": "2027-01-06",
+   "last_report": "DIF_Jobs_Update_2026-12-16.pptx",
+   "age_hours": 2.9930555555555554,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "sentiment",
+   "name": "Consumer Sentiment",
+   "runs": [
+    {
+     "time": "2026-12-01 18:12:42",
+     "status": "OK",
+     "latest": "2026-11-01",
+     "message": "Consumer Sentiment first run (baseline) | latest November 2026 | +143 periods, 0 revised | Consumer sentiment 74.9; Consumer sentiment, change vs year ago -11.2"
+    },
+    {
+     "time": "2026-12-02 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-04 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-07 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-08 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-09 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-11 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-14 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-15 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged"
+    },
+    {
+     "time": "2026-12-16 18:12:42",
+     "status": "NO NEW DATA",
+     "latest": "2026-11-01",
+     "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Consumer Sentiment",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:12:42Z",
+   "status": "NO NEW DATA",
+   "message": "no new data - latest stays November 2026; outputs unchanged | weekly report (no new release): DIF_Consumer_Sentiment_Update_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "University of Michigan Surveys of Consumers via FRED",
+   "latest_period": "2026-11-01",
+   "latest_period_label": "November 2026",
+   "headline": [
+    {
+     "measure": "Consumer sentiment",
+     "value": "74.9"
+    },
+    {
+     "measure": "Consumer sentiment, change vs year ago",
+     "value": "-11.2"
+    }
+   ],
+   "release_received": null,
+   "next_release": "2026-12-28",
+   "last_report": "DIF_Consumer_Sentiment_Update_2026-12-16.pptx",
+   "age_hours": 2.955,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  },
+  {
+   "key": "earnings",
+   "name": "Earnings Calendar",
+   "runs": [
+    {
+     "time": "2026-12-01 18:14:59",
+     "status": "OK",
+     "latest": "2026-12-01",
+     "message": "23 of 43 held stocks have an expected date through Jan 30, 2027"
+    },
+    {
+     "time": "2026-12-02 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-02",
+     "message": "23 of 43 held stocks have an expected date through Jan 31, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-02.pptx"
+    },
+    {
+     "time": "2026-12-03 18:14:59",
+     "status": "OK",
+     "latest": "2026-12-03",
+     "message": "24 of 43 held stocks have an expected date through Feb 1, 2027"
+    },
+    {
+     "time": "2026-12-04 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-04",
+     "message": "24 of 43 held stocks have an expected date through Feb 2, 2027"
+    },
+    {
+     "time": "2026-12-07 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-07",
+     "message": "24 of 43 held stocks have an expected date through Feb 5, 2027"
+    },
+    {
+     "time": "2026-12-08 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-08",
+     "message": "24 of 43 held stocks have an expected date through Feb 6, 2027"
+    },
+    {
+     "time": "2026-12-09 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-09",
+     "message": "24 of 43 held stocks have an expected date through Feb 7, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-09.pptx"
+    },
+    {
+     "time": "2026-12-10 18:14:59",
+     "status": "OK",
+     "latest": "2026-12-10",
+     "message": "28 of 43 held stocks have an expected date through Feb 8, 2027"
+    },
+    {
+     "time": "2026-12-11 18:14:59",
+     "status": "OK",
+     "latest": "2026-12-11",
+     "message": "30 of 43 held stocks have an expected date through Feb 9, 2027"
+    },
+    {
+     "time": "2026-12-14 18:14:59",
+     "status": "OK",
+     "latest": "2026-12-14",
+     "message": "33 of 43 held stocks have an expected date through Feb 12, 2027"
+    },
+    {
+     "time": "2026-12-15 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-15",
+     "message": "33 of 43 held stocks have an expected date through Feb 13, 2027"
+    },
+    {
+     "time": "2026-12-16 18:14:59",
+     "status": "NO NEW DATA",
+     "latest": "2026-12-16",
+     "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-16.pptx"
+    }
+   ],
+   "working": false,
+   "next_run": null,
+   "in_line": 0,
+   "agent": "Earnings Calendar",
+   "program": "Macro Agent Program",
+   "generated": "2026-12-16T23:14:59Z",
+   "status": "NO NEW DATA",
+   "message": "33 of 43 held stocks have an expected date through Feb 14, 2027 | weekly report: DIF_Earnings_Calendar_2026-12-16.pptx",
+   "warnings": [],
+   "schedule": "daily 18:00 (this PC, Windows Task Scheduler)",
+   "expected_every_hours": 24,
+   "source": "Nasdaq earnings calendar",
+   "last_report": "DIF_Earnings_Calendar_2026-12-16.pptx",
+   "latest_period": "2026-12-16",
+   "latest_period_label": "Through Feb 14, 2027",
+   "next_release": "2026-12-21",
+   "headline": [
+    {
+     "measure": "Next to report",
+     "value": "EOG, Dec 21, 2026"
+    },
+    {
+     "measure": "Next 7 days",
+     "value": "3 (2.9% of equity)"
+    },
+    {
+     "measure": "Next 30 days",
+     "value": "15 (27.8% of equity)"
+    },
+    {
+     "measure": "Next 60 days",
+     "value": "33 (68.5% of equity)"
+    }
+   ],
+   "age_hours": 2.9169444444444443,
+   "health": "healthy",
+   "overdue_after_hours": 26.0
+  }
+ ],
+ "limits": {
+  "as_of": "2026-12-16T21:00:00+00:00",
+  "shares": "2026-11-30",
+  "items": [
+   {
+    "name": "Health Care",
+    "weight": 0.184342,
+    "min": 0.015,
+    "max": 0.175
+   },
+   {
+    "name": "Information Technology",
+    "weight": 0.187955,
+    "min": 0.25,
+    "max": 0.41
+   }
+  ]
+ }
+}

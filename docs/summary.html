@@ -1,0 +1,19 @@
+<h2 id="overview">Overview</h2>
+<p>The Demo Summary deck puts the data agents on one set of slides, with charts and heat maps meant to make the data quick to read. It builds only from the agents' own stored data and never calls FRED, so it always matches the agents' workbooks.</p>
+<ul><li><strong>Command:</strong> <em>python run_summary.py</em> in fund-macro-agents, or Generate on the Reports tab (Demo Summary).</li><li><strong>Output:</strong> <em>output/summary/reports/DIF_Demo_Summary_&lt;date&gt;.pptx</em>, logged in <em>output/summary/run_log.csv</em>.</li><li><strong>Schedule:</strong> every Wednesday, after the eight agents in the nightly queue (Task Scheduler: Demo Nightly Queue). It waits up to 10 minutes for the eight agents to finish; if one has not run in the last hour, the deck uses that agent's earlier data and the run log says so.</li></ul>
+<h2 id="part-1-slides">Part 1. Slides</h2>
+<table><thead><tr><th>Slide</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>At a Glance</td><td>Six tiles: latest value, change, 2-year sparkline, and where it sits vs history</td></tr>
+<tr><td>Latest Readings</td><td>Every headline measure: latest and prior value, change, next release</td></tr>
+<tr><td>Compared with History</td><td>Where each reading sits in its range since 2015</td></tr>
+<tr><td>Macro Heat Map</td><td>Last 24 months shaded by percentile</td></tr>
+<tr><td>Treasury Yield Curve; Rates and Spreads</td><td>Curve today vs 1 week and 1 month ago, with the 1-week change at each maturity; key yields and the 10Y–3M and 10Y–2Y spreads since the data starts</td></tr>
+<tr><td>Inflation; Growth and Sentiment</td><td>Headline and core CPI y/y with a 2% reference and the monthly change; real GDP growth by quarter and consumer sentiment</td></tr>
+<tr><td>Jobs and Wages</td><td>Unemployment rate and hourly earnings y/y over 5 years; payroll jobs added or lost in each of the last 24 months</td></tr>
+<tr><td>Credit and Fed Policy</td><td>Investment grade and high yield spreads over 3 years; the Fed's target range against core PCE inflation over 5 years</td></tr>
+<tr><td>Data Status and Review</td><td>Each agent's status, and the student checklist</td></tr>
+</tbody></table>
+<h2 id="part-2-rules">Part 2. Rules</h2>
+<ul><li>Periods the source never published (for example October 2025 CPI) stay blank and are labelled.</li><li>The Earnings Calendar appears on the Data Status slide only; its dates are in its own deck.</li><li>If an agent's last run failed or has warnings, the Data Status slide says so; review before sharing.</li><li>Interpretation stays with the team; the deck states numbers, not views.</li></ul>
+<h2 id="part-3-files">Part 3. Code and tests</h2>
+<p>Code: <em>macro/summary.py</em>. Tests: <em>tests/test_summary.py</em>. <em>--scheduled</em> is how the nightly queue runs it: it waits for the agents and marks the run in the log.</p>
